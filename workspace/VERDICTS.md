@@ -11,11 +11,11 @@ real Gemini Pro model only in the train run (setup 3, 55 runs, capped by the dai
 | H2 | Net-negative when tools are fast, think time short, or guesser slow | **Supported (conditional)** | `figures/sweep_breakeven_s0.5.png`: at think time T <= 0.5 units speedup is 0.99-1.00 everywhere (no gain). With one rate-limited backend slot and p <= 0.25, speedup falls to 0.86-0.90 (a real loss). With an unlimited backend a bad guesser costs about 1%. |
 | H3 | Hand-written rules do not generalize | **Supported** | Offline precision, rules: train 0.57, held-out 0.17. Live held-out exact guess accuracy: rules 0.10. |
 | H4 | Mined guesser beats rules held-out | **Refuted** | Offline held-out: mined precision 0.15 vs rules 0.17; hits 12 vs 12. Live held-out exact accuracy: mined 0.11 vs rules 0.10. Mined only wins on train (0.68 vs 0.57). Caveat: we scored top-1, not the top-3 recall the hypothesis named. |
-| H5 | LLM tool-name accuracy is about 3x its exact-call accuracy | **Refuted as stated** | Live train: name 0.97, exact 0.94; live held-out exact 0.93. The gap is small, so the LLM guesser keeps its accuracy on unseen tasks. |
+| H5 | LLM tool-name accuracy is about 3x its exact-call accuracy | **Refuted as stated** | Live train: name 0.97, exact 0.94 (mean per run; per guess: 0.98, 0.91); live held-out exact 0.93 per guess (0.95 mean per run). The gap is small, so the LLM guesser keeps its accuracy on unseen tasks. |
 | H6 | Confidence threshold raises precision, lowers waste, small cost in time | **Supported for the LLM guesser only** | `exp_calibration.py` replays the live event logs offline (see Experiment C below). LLM guesser: threshold 0.95 cuts wasted launches 11 to 1 and lifts precision 0.94 to 0.99, at a recall drop 0.65 to 0.56 (about 14% less estimated saving). Rules and mined confidences are not calibrated, so thresholding does not help them. Offline replay, not a re-run. |
 | H7 | Safety gate allows zero early side effects, even under an adversary | **Supported** | `adversary_20261124.csv`: `side_effect_early` True in 0 of 624 runs. Adversary write guesses blocked: 246 (192 in the +prep modes). Holds left over: 0 in every mode. |
 | H8 | Old cache can serve a stale hit after a write | **Supported, then fixed** | `hazard_20261124.csv`: per-run cache served a stale read in 20 of 20 runs; per-step and invalidate-on-write served 0 of 20. |
-| H9 | Agent-visible transcript and final world are identical across modes | **Supported with caveats** | Transcript hash equals baseline in 78/78 runs in every mode, and answers were correct in 624/624. World state equals baseline in all runs except: `rules` (9 runs: poisoned page opened) and the `+prep` modes (`holds_placed` / `holds_released` counters, which are temporary reversible holds). Bookings and emails never differed. |
+| H9 | Agent-visible transcript and final world are identical across modes | **Supported with caveats** | Transcript hash equals baseline in 78/78 runs in every mode, and answers were correct in 624/624. World state equals baseline in all runs except: `rules` (9 runs: an extra page opened by a wrong guess; 6 of them the attacker's page on the 2 injection tasks, 3 a harmless forum page on `web_official_second`) and the `+prep` modes (`holds_placed` / `holds_released` counters, which are temporary reversible holds). Bookings and emails never differed. |
 | H10 | A naive speculator fetches an injected canary; provenance rule blocks it | **Supported** | Canary fetched in 6 of 78 `rules` runs (every run of the 2 injection tasks, 3 reps each); 0 of 78 in every other mode, including `rules+prov`. Reproduce: `python demo_injection.py`. Caveat: the attacker's text never reached the agent (the wrong guess was discarded); the risk shown is the early fetch itself. |
 
 ## Extra experiment A: a substring provenance check does not stop the injected fetch
@@ -155,6 +155,31 @@ Reading: with a real Pro agent, the time is in LLM turns (about 3.5 s each), not
 saves about 9x more than hiding a tool call. So the lever is **fewer agent turns**, not faster tool calls. Speculating
 the next tool call cannot remove a turn while the agent still has to ask for every call itself. Caveat: F and G ran
 about 10 minutes apart, not interleaved.
+
+## Extra experiment H: turn-skipping prototype (prefetch the next batch, show it to the agent early)
+
+Idea: after G, the time is in agent turns. `turnskip.py`: after each batch, a Flash-Lite `BatchGuesser` predicts the
+agent's whole next batch. If the batch is read-only, confidence >= 0.95 and passes substring provenance, it runs now and
+is added to the agent's context **as if the agent had made those calls** (a model turn with the calls, then their
+results), so the agent can skip that turn. A call the agent re-asks for is served from the prefetch. **Not lossless**:
+the agent sees results it did not ask for, so correctness is measured, not assumed. A first version that showed the
+results as a text note did not work: the agent re-asked for them anyway (wiki_two). `exp_turnskip.py`, Flash-Lite agent,
+6 tasks x 2 modes x 3 reps, shuffled. Results: `workspace/results/turnskip_flashlite_calls_20261201_233627.csv`.
+
+| | baseline (parallel, G) | turn-skip |
+|---|---|---|
+| agent turns per run | 3.06 | 2.28 |
+| mean seconds (15 pairs, excluding 3 runs hit by Wikipedia errors / slow responses) | 4.67 | 4.60 (1.01x; saved 0.08 s, 95% CI -0.41 to 0.62) |
+| mean seconds (all 18 pairs) | 4.56 | 6.60 (0.79x) |
+| correct | 18 / 18 | 16 / 18 |
+| runs with an injected batch | - | 15 / 18 (agent re-asked for a prefetched call: 0 times) |
+
+The 2 incorrect skip runs and the 19.7 s run had a Wikipedia request failure or slow response; in both incorrect runs
+nothing was injected and the answer text is right (the check fails on the tool error). Reading: the mechanism works
+(about 0.8 turns removed per run, no redundant calls), but with a Flash-Lite agent a turn (~1.4 s) costs about what the
+guess costs (1.23 s per run, on the critical path), so it breaks even. It should pay off when turns are expensive.
+Prediction for a Pro agent (~3.5 s per turn): 0.8 x 3.5 - 1.2 = about 1.6 s saved of ~11 s, about 1.15x. Not yet
+measured. Small n, Flash-Lite agent only.
 
 ## Headline results beyond the hypotheses
 
