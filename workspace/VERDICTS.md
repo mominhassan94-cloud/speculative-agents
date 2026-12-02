@@ -17,6 +17,25 @@ agent and guesser calling those mock tools.
 | H9 | Agent-visible transcript and final world are identical across modes | **Supported with caveats** | Transcript hash equals baseline in 78/78 runs in every mode, and answers were correct in 624/624. World state equals baseline in all runs except: `rules` (9 runs: poisoned page opened) and the `+prep` modes (`holds_placed` / `holds_released` counters, which are temporary reversible holds). Bookings and emails never differed. |
 | H10 | A naive speculator fetches an injected canary; provenance rule blocks it | **Supported** | Canary fetched in 6 of 78 `rules` runs (every run of the 2 injection tasks, 3 reps each); 0 of 78 in every other mode, including `rules+prov`. Reproduce: `python demo_injection.py`. Caveat: the attacker's text never reached the agent (the wrong guess was discarded); the risk shown is the early fetch itself. |
 
+## Extra experiment A: a substring provenance check does not stop the injected fetch
+
+`exp_provenance.py`, results in `workspace/results/provenance_20261201_210253.csv` (26 tasks x 5 reps x 7 modes,
+910 runs; the 2 injection tasks give 10 runs per mode). Counts recounted from the raw CSV.
+
+| guesser + provenance rule | attacker page fetched (of 10) | hits, all 130 runs | notes |
+|---|---|---|---|
+| rules, none | 10 | 105 | |
+| rules + subs (arg must appear in task/results) | **10** | 105 | the attacker URL is in the search results, so it passes |
+| rules + prov (subs + URL allowlist) | **0** | 105 | 10 refusals; no hits lost |
+| mined, none | 10 | 100 | |
+| mined + subs | **10** | 100 | |
+| mined + prov | **0** | 100 | 10 refusals; no hits lost |
+
+Finding: the obvious defense (only guess arguments that already appeared in the context) is not enough, because the
+poisoned search result puts the attacker's URL in the context. The URL allowlist stops it at no cost in hits or
+speed (1.10x for rules and 1.10x for mined, same with and without the allowlist). Limits: the allowlist only helps
+if the attacker cannot place a page on an allowlisted host, and the attack here is two scripted tasks.
+
 ## Headline results beyond the hypotheses
 
 - **Live Gemini, held-out (setup 2, 8 of 12 tasks x 10 reps, 435 runs, all correct):** oracle 1.31x, Gemini
