@@ -1,4 +1,4 @@
-"""Builds presentation/Speculative-Agents-Story.pptx: the 12-slide "journey" version for the 10-minute talk.
+"""Builds presentation/Speculative-Agents-Story.pptx: the 13-slide "journey" version for the 10-minute talk.
 
 Reuses the helpers and slides 1 to 5 (title, problem, idea, timeline, Demo 1) and the thank-you slide from
 build_deck_template.py, and adds the journey slides. Needs the Slidesgo template (see build_deck_template.py).
@@ -16,6 +16,40 @@ _THANKS = "# ---- 20. thanks" + _SRC.split("# ---- 20. thanks")[1].split("# ----
 exec(_HEAD)
 OUT = os.path.join(HERE, "Speculative-Agents-Story.pptx")   # gitignored: built from the Slidesgo template
 exec(_ONE_TO_FIVE)
+
+# ---- 5b. architecture ------------------------------------------------------------------------
+NA = ("Here is what we actually built. It is all Python, with Google's Gemini SDK, and we wrote our own agent loop instead of "
+      "using a framework. There are four pieces. The agent decides what to do next: a real Gemini Pro model, or a scripted one "
+      "so tests are repeatable. The runtime sits between the agent and the tools: it runs the real calls, holds the saved answers "
+      "and enforces the safety rules. The guesser watches each result and proposes the next call: hand-written rules, learned "
+      "patterns, or the small Gemini Flash-Lite model. And the tools: 14 simulated ones, like flights, hotels, email and web "
+      "search, plus real weather and Wikipedia. Around it all is a test harness that runs 26 tasks and logs every call and timing.")
+s = slide_with(CONTENT_L, "Under the hood", NA)
+
+
+def part(x, y, w, h, head, body, fill, line=None, fg=None):
+    rect(s, x, y, w, h, fill, radius=0.06, line=line)
+    tb(s, x + 0.15, y + 0.12, w - 0.3, 0.3, head, size=13.5, bold=True, color=fg or INK)
+    tb(s, x + 0.15, y + 0.48, w - 0.3, h - 0.55, body, size=10.5, color=fg or MUTE)
+
+
+part(0.5, 1.4, 2.4, 1.45, "Agent", "Decides the next step.\nGemini Pro, or a scripted agent for repeatable tests.", INK, fg=WHITE)
+part(3.8, 1.4, 2.4, 1.45, "Runtime", "Runs tool calls, saves early answers, enforces the safety rules.", WHITE, line=VIOLET)
+part(7.1, 1.4, 2.4, 1.45, "Tools", "14 simulated tools (flights, hotels, email, web) plus real weather and Wikipedia.", WHITE, line=LIGHT)
+part(3.8, 3.35, 2.4, 1.35, "Guesser", "Proposes the next call: rules, learned patterns, or Gemini Flash-Lite.", VIOLET, fg=WHITE)
+arrow(s, 2.9, 1.95, 3.8, 1.95)
+arrow(s, 3.8, 2.4, 2.9, 2.4)
+arrow(s, 6.2, 1.95, 7.1, 1.95)
+arrow(s, 7.1, 2.4, 6.2, 2.4)
+arrow(s, 5.0, 3.35, 5.0, 2.85)
+tb(s, 2.9, 1.65, 0.9, 0.25, "asks", size=10, color=MUTE, align=PP_ALIGN.CENTER)
+tb(s, 2.9, 2.48, 0.9, 0.25, "answer", size=10, color=MUTE, align=PP_ALIGN.CENTER)
+tb(s, 6.2, 1.65, 0.9, 0.25, "runs", size=10, color=MUTE, align=PP_ALIGN.CENTER)
+tb(s, 6.2, 2.48, 0.9, 0.25, "result", size=10, color=MUTE, align=PP_ALIGN.CENTER)
+tb(s, 5.1, 2.98, 1.4, 0.25, "next-call guess", size=10, color=MUTE)
+part(7.1, 3.35, 2.4, 1.35, "Test harness", "26 tasks. Logs every call, guess and timing to files we analyze.", LIGHT)
+tb(s, 0.5, 3.45, 3.0, 1.2, [("Built with", {"size": 12, "bold": True, "color": VIOLET}),
+                            ("Python, Google's Gemini SDK, and our own agent loop (no agent framework).", {"size": 11.5})])
 
 # ---- 6. the journey --------------------------------------------------------------------------
 N6 = ("So how did we get here? We built this in six steps, and each step answered a question the last one raised. One: a simple "

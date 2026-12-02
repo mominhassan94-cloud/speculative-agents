@@ -1,6 +1,6 @@
-# The story version: 12 slides, about 8:15 (read it line by line)
+# The story version: 13 slides, about 9:00 (read it line by line)
 
-File: `Speculative-Agents-Story.pptx` (12 slides, nothing hidden). The full 21-slide deck stays as backup for questions.
+File: `Speculative-Agents-Story.pptx` (13 slides, nothing hidden). The full 21-slide deck stays as backup for questions.
 The talk follows how we actually built it: a simple agent, then guessing early, then safety, a smarter guesser, a real
 agent, and fewer turns. One main number per slide. Each line is one breath. **KEY POINTS** are your cue.
 
@@ -12,16 +12,17 @@ agent, and fewer turns. One main number per slide. Each line is one breath. **KE
 | 3 | The idea: guess early | **Momin** | 0:45 |
 | 4 | Where the time goes | **Momin** | 0:40 |
 | 5 | Demo 1 (live: `python3 demo.py`) | **Momin** | 1:00 |
-| 6 | How we built it (the six steps) | **Momin** | 0:45 |
+| 6 | Under the hood (architecture) | **Momin** | 0:45 |
+| 7 | How we built it (the six steps) | **Momin** | 0:45 |
 | | *handoff: "Khizar will take you through the steps."* | | |
-| 7 | Step 3: keeping it safe | **Khizar** | 0:50 |
-| 8 | Step 4: a smarter guesser | **Khizar** | 0:50 |
-| 9 | Step 5: a real agent, real tools | **Khizar** | 0:55 |
-| 10 | Step 6: fewer turns | **Khizar** | 0:55 |
-| 11 | What we learned | **Both** (Momin says 1, Khizar says 2 and 3, then both say thanks) | 0:35 |
-| 12 | Thank you / questions | **Both** | |
+| 8 | Step 3: keeping it safe | **Khizar** | 0:50 |
+| 9 | Step 4: a smarter guesser | **Khizar** | 0:50 |
+| 10 | Step 5: a real agent, real tools | **Khizar** | 0:55 |
+| 11 | Step 6: fewer turns | **Khizar** | 0:55 |
+| 12 | What we learned | **Both** (Momin says 1, Khizar says 2 and 3, then both say thanks) | 0:35 |
+| 13 | Thank you / questions | **Both** | |
 
-Momin about 4:10, Khizar about 3:30, together 0:35.
+Momin about 4:55, Khizar about 3:30, together 0:35.
 
 ## Words we use (say them the same way every time)
 - **guesser** = the small, fast AI that guesses the agent's next tool
@@ -96,7 +97,24 @@ KEY POINTS
 - Same calls, same answer
 - Delays are simulated
 
-### 6: How we built it [0:45]
+### 6: Under the hood [0:45]
+SAY:
+Here's what we actually built.
+It's all Python, with Google's Gemini SDK. We wrote our own agent loop instead of using a framework.
+There are four pieces.
+The agent decides what to do next: a real Gemini Pro model, or a scripted one so tests are repeatable.
+The runtime sits between the agent and the tools. It runs the calls, saves early answers, and enforces the safety rules.
+The guesser watches each result and proposes the next call: rules, learned patterns, or the small Gemini Flash-Lite model.
+And the tools: 14 simulated ones, like flights, hotels, email and web search, plus real weather and Wikipedia.
+Around it all, a test harness runs 26 tasks and logs every call and timing.
+
+KEY POINTS
+- Python, Gemini SDK, our own agent loop
+- Agent, runtime, guesser, tools
+- 14 simulated tools plus real weather and Wikipedia
+- Harness: 26 tasks, everything logged
+
+### 7: How we built it [0:45]
 SAY:
 So how did we get here? We built this in six steps, and each step answered a question the last one raised.
 One: a simple agent with fake tools, so we had a baseline to beat.
@@ -115,7 +133,7 @@ KEY POINTS
 
 ## KHIZAR
 
-### 7: Step 3: keeping it safe [0:50]
+### 8: Step 3: keeping it safe [0:50]
 SAY:
 Step three: keeping it safe. We set three rules.
 Only tools that just read information run early. You can't pre-fire a booking or an email.
@@ -130,7 +148,7 @@ KEY POINTS
 - 0 of 624 attack runs ran anything risky
 - Lesson: "only what it has seen" wasn't enough; an approved-website list was
 
-### 8: Step 4: a smarter guesser [0:50]
+### 9: Step 4: a smarter guesser [0:50]
 SAY:
 Step four: a smarter guesser. Our first guesser was hand-written rules. It only worked on the tasks we wrote it for.
 We tried patterns learned from past runs. Same problem.
@@ -143,7 +161,7 @@ KEY POINTS
 - Best possible 1.27x
 - Tested on 12 tasks it had never seen
 
-### 9: Step 5: a real agent, real tools [0:55]
+### 10: Step 5: a real agent, real tools [0:55]
 SAY:
 Step five: the reality check. Would it still help with a real agent and real tools?
 With a scripted agent on real tools we got 1.08 times.
@@ -158,7 +176,7 @@ KEY POINTS
 - Why: a fast tool is about 2% of the agent's time
 - Small tests; slower tools simulated
 
-### 10: Step 6: fewer turns [0:55]
+### 11: Step 6: fewer turns [0:55]
 SAY:
 Step six: so where does the time go? In the agent's own turns.
 Each box is one step where the Pro agent thinks, about three and a half seconds.
@@ -178,7 +196,7 @@ KEY POINTS
 
 ## BOTH
 
-### 11: What we learned [0:35]
+### 12: What we learned [0:35]
 SAY (Momin):
 Three things we learned.
 One: guessing early helps when tools take time.
@@ -189,7 +207,7 @@ Our tests are small, and the slower tools are simulated.
 SAY (both):
 Thank you. We're happy to take questions.
 
-### 12: Thank you [Both]
+### 13: Thank you [Both]
 Leave it up for questions.
 
 ---
@@ -208,6 +226,8 @@ Leave it up for questions.
 | Turn-skipping | a bit faster again (1.07x), small test |
 
 ## Three questions you will probably get
+**Did you use an agent framework?** No. We wrote the agent loop and runtime ourselves in Python (`agent.py`, `runtime.py`), using Google's Gemini SDK for the models.
+
 **Does it help on real tools?** Not on fast ones: 0.98x with a real Pro agent, because the tool is only about 2% of the agent's
 time. On slower tools it got 1.09x. Fewer turns helped more: 1.52x.
 
