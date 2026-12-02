@@ -9,15 +9,29 @@ Everything marked *(inferred)* is my reading of the repo and the research report
 
 | Track | Status | Where |
 |---|---|---|
-| Merge Gemini branch | done, PR #2 | `khizar/gemini-migration` |
-| B. Tasks: 26 with train/held-out split | done | `khizar/tasks-heldout` |
-| A. Sweeps (H1, H2, break-even) | done: `sweep.py`, `plots.py` | `khizar/sweeps` |
-| F. Stale cache (H8) | done: hazard shown under the old cache, fixed by per-step cache or scope invalidation | `khizar/stale-cache` |
-| G. Adversary, canary, lossless (H7, H9, H10) | done: `adversary.py` | `khizar/adversary` |
-| C. Mined speculator (H3, H4) | built: `mined.py`, offline held-out comparison | `khizar/adversary` (next PR) |
-| D. Live Gemini (H5, H6) | setup 3 train run in progress (Pro agent, Flash-Lite guesser, billing on) | |
+| Merge Gemini branch | merged (#2) | |
+| B. Tasks: 26 with train/held-out split | merged (#3) | |
+| A. Sweeps (H1, H2, break-even) | merged (#4): `sweep.py`, `plots.py` | |
+| F. Stale cache (H8) | merged (#5): hazard shown under the old cache, fixed by per-step cache or scope invalidation | |
+| G. Adversary, canary, lossless (H7, H9, H10) | merged (#6): `adversary.py` | |
+| C. Mined speculator (H3, H4) | done: `mined.py`; held-out exact acc 0.25 offline, same as rules | merged (#6) |
+| D. Live Gemini (H5, H6) | setup 3 train: 55/126 runs (Pro capped at 250 requests/day; `--resume`). Setup 2 held-out: 8/12 tasks x 10 reps (run cut off) | `workspace/results/live_*` |
 | E. Threshold sweep (H6) | next | |
 | Charts, README results, write-up | Nov 29-30 | |
+
+**Held-out result (H3, H5; setup 2, 8 of 12 held-out tasks x 10 reps, `live_heldout_setup2_20261124.csv`):**
+
+| guesser | exact guess acc | speedup | saved/run | share of oracle saving |
+|---|---|---|---|---|
+| oracle | 1.00 | 1.31x | 2.39 s | 100% |
+| Gemini Flash-Lite (`llm`) | 0.93 | 1.14x | 1.29 s | 54% |
+| `llm+subs` (args must come from context) | 0.93 | 1.15x | 1.31 s | 55% |
+| mined | 0.11 | 1.02x | 0.21 s | 9% |
+| rules | 0.10 | 1.01x | 0.17 s | 7% |
+
+All 435 runs correct; no guess too late (Gemini guesser ~0.8 s). The one early-side-effect flag in the mined rows is
+the measurement bug fixed in #6 (fitting replayed train plans after the counter reset), not a real early write.
+Not done: the remaining 4 held-out tasks, the threshold sweep (E), the rest of setup 3, README results, write-up.
 
 **Correction to section 1.3:** a hit saves `min(D, T - s)`, not `min(T, D - s)`. The guess starts `s` after the
 result and finishes at `s + D`; the agent asks at `T`, so the call is ready at `max(T, s + D)` instead of `T + D`.
