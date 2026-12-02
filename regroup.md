@@ -49,8 +49,8 @@ Supported: H1, H2, H3, H6 (LLM guesser only), H7, H8, H9, H10. Refuted: H4 (mine
       cheaper Flash-Lite agent. It prints the agent and guesser model at the start; check them.
 - [x] Recount the CSV yourself (paired speedup vs baseline, correctness, hits/launched, too_late) and add a short
       section to `workspace/VERDICTS.md`. Count booleans as the text "True"/"False" (we mis-summed once).
-- [ ] If quota allows: the 4 missing held-out tasks and the rest of live setup 3.
-- [ ] Read `workspace/VERDICTS.md` and say here if any verdict looks wrong.
+- [x] If quota allows: the 4 missing held-out tasks (done) and the rest of live setup 3 (not yet).
+- [x] Read `workspace/VERDICTS.md` and say here if any verdict looks wrong. (No verdict wrong; fixed H9 and H5 wording.)
 
 ## Do now (Momin + Claude)
 
@@ -71,3 +71,4 @@ Supported: H1, H2, H3, H6 (LLM guesser only), H7, H8, H9, H10. Refuted: H4 (mine
 - Dec 1 23:1x Khizar+Claude: experiment F, Pro agent on real tools (weather_2, wiki_two, 3 reps, 12 runs): all correct, 0.98x (no measurable gain; tools are about 2% of a Pro run), section added to `VERDICTS.md`.
 - Dec 1 23:5x Momin+Claude: added the slide deck in `presentation/` (19 slides, speaker notes; slide 16-18 updated for experiments F and G). Rebuild: `.venv/bin/python presentation/make_charts.py`, then `node presentation/build_deck.js` (needs pptxgenjs).
 - Dec 1 23:5x Khizar+Claude: G (#9) parallel calls in one turn, Pro baseline 16.9 s -> 11.2 s (1.52x). H (#10) turn-skipping prototype (`turnskip.py`): prefetch the agent's predicted next batch and inject it as its own calls; Flash-Lite agent turns 3.06 -> 2.28 but 1.01x (a Flash-Lite turn costs about what the guess costs); predicted ~1.15x with Pro, not measured. Not lossless. #10 also fixes a `--parallel` crash on one-call turns and the H9/H5 wording in `VERDICTS.md`. Held-out 4 missing tasks re-running at `--scale 1` (first try used the 0.1 default; discarded).
+- Dec 2 00:1x Khizar+Claude: held-out 4 missing tasks (240 runs, all correct): LLM 1.10x, all 12 held-out tasks LLM 1.13x, oracle 1.27x; the one early-side-effect flag in setup 2 is the pre-`a9e6770` mined-fit artifact (H7 stands). In `VERDICTS.md`.

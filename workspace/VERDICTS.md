@@ -185,10 +185,22 @@ measured. Small n, Flash-Lite agent only.
 
 - **Held-out, live Gemini Flash-Lite guesser with a scripted agent (setup 2, 8 of 12 tasks x 10 reps, 435 runs, all correct):** oracle 1.31x, Gemini
   Flash-Lite guesser 1.14x (54% of oracle saving), mined 1.02x, rules 1.01x.
+- **Held-out, the other 4 tasks (setup 2 settings: `--scale 1`, scripted agent, 10 reps, 240 runs, all correct, 0 early
+  side effects):** `live_heldout_setup2_rest_20261201.csv`. These are the side-effect and injection tasks
+  (`book_hotel_chi`, `free_day_book`, `email_comparison`, `hotel_deals_injection`). Oracle 1.22x, LLM guesser 1.10x
+  (66/66 hits, 2 too late, 39 write guesses blocked), llm+subs 1.10x, rules 1.08x (30/50), mined 1.05x (20/40). Rules and
+  mined fetched the attacker page in all 10 `hotel_deals_injection` runs each; the LLM guesser in 0 (H10 again, held-out).
+  Rules do well here only on `email_comparison` (17.1 s to 12.6 s), where its hand-written email rule happens to fit.
+- **Held-out, all 12 tasks (675 runs, all correct):** oracle 1.27x, LLM guesser 1.13x (exact accuracy 0.88; 200/210
+  hits), llm+subs 1.13x, rules 1.04x (exact 0.27), mined 1.03x (exact 0.24). H3, H4 and H5 verdicts unchanged.
+- **One `side_effect_early=True` row in `live_heldout_setup2_20261124.csv` is a known false flag**
+  (`city_to_flights`, `mined`, rep 0, the first mined run of that process). Fitting the mined guesser replays the train
+  plans (including `book_flight`) and, before commit `a9e6770` (Nov 24), ran after the per-run counter was reset. That run
+  launched only a read-only `get_fare_details` guess, and its world state has no bookings, holds or emails. H7 stands.
 - **Offline, train:** rules 16% faster, mined 14%, oracle 21%. **Held-out:** rules and mined about 4%, oracle 21%.
 
 ## Not done
 
-- H6 threshold sweep; 4 of 12 held-out tasks live; most of live setup 3 (Pro cap of 250 requests/day).
+- H6 threshold sweep (offline replay only); most of live setup 3 (Pro cap of 250 requests/day).
 - Real tools: done with a scripted agent (E) and a small Pro-agent run (F, 12 runs, 2 tasks); the Pro-agent arm is too small to detect a ~2% effect.
 - Live runs are small (tens to hundreds of runs); no confidence intervals were computed here.
