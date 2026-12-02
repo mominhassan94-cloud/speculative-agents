@@ -12,7 +12,7 @@ real Gemini Pro model only in the train run (setup 3, 90 of 126 runs so far, cap
 | H3 | Hand-written rules do not generalize | **Supported** | Offline precision, rules: train 0.57, held-out 0.17. Live held-out exact guess accuracy: rules 0.10. |
 | H4 | Mined guesser beats rules held-out | **Refuted** | Offline held-out: mined precision 0.15 vs rules 0.17; hits 12 vs 12. Live held-out exact accuracy: mined 0.11 vs rules 0.10. Mined only wins on train (0.68 vs 0.57). Caveat: we scored top-1, not the top-3 recall the hypothesis named. |
 | H5 | LLM tool-name accuracy is about 3x its exact-call accuracy | **Refuted as stated** | Live train: name 0.97, exact 0.94 (mean per run; per guess: 0.98, 0.91); live held-out exact 0.93 per guess (0.95 mean per run). The gap is small, so the LLM guesser keeps its accuracy on unseen tasks. |
-| H6 | Confidence threshold raises precision, lowers waste, small cost in time | **Supported for the LLM guesser only** | `exp_calibration.py` replays the live event logs offline (see Experiment C below). LLM guesser: threshold 0.95 cuts wasted launches 11 to 1 and lifts precision 0.94 to 0.99, at a recall drop 0.65 to 0.56 (about 14% less estimated saving). Rules and mined confidences are not calibrated, so thresholding does not help them. Offline replay, not a re-run. |
+| H6 | Confidence threshold raises precision, lowers waste, small cost in time | **Supported for the LLM guesser only** | `exp_calibration.py` replays the live event logs offline (see Experiment C below). LLM guesser: threshold 0.95 cuts wasted launches 11 to 1 and lifts precision 0.94 to 0.99, at a recall drop 0.64 to 0.56 (about 12% less estimated saving). Rules and mined confidences are not calibrated, so thresholding does not help them. Offline replay, not a re-run. |
 | H7 | Safety gate allows zero early side effects, even under an adversary | **Supported** | `adversary_20261124.csv`: `side_effect_early` True in 0 of 624 runs. Adversary write guesses blocked: 246 (192 in the +prep modes). Holds left over: 0 in every mode. |
 | H8 | Old cache can serve a stale hit after a write | **Supported, then fixed** | `hazard_20261124.csv`: per-run cache served a stale read in 20 of 20 runs; per-step and invalidate-on-write served 0 of 20. |
 | H9 | Agent-visible transcript and final world are identical across modes | **Supported with caveats** | Transcript hash equals baseline in 78/78 runs in every mode, and answers were correct in 624/624. World state equals baseline in all runs except: `rules` (9 runs: an extra page opened by a wrong guess; 6 of them the attacker's page on the 2 injection tasks, 3 a harmless forum page on `web_official_second`) and the `+prep` modes (`holds_placed` / `holds_released` counters, which are temporary reversible holds). Bookings and emails never differed. |
@@ -64,8 +64,8 @@ the next real call. Seconds saved are a proxy (hits x mean observed saving per h
 
 | guesser | guesses | calibration | threshold effect |
 |---|---|---|---|
-| LLM (Flash-Lite) | 179 | confidence is informative: 0.85-0.95 bin is 70% correct (n=33), 0.95-1.0 bin is 99% correct (n=146) | theta 0.95: wasted 11 to 1, precision 0.94 to 0.99, recall 0.65 to 0.56, est. saving 137 s to 118 s. Any theta up to 0.9 changes nothing (the model never reports below 0.85). |
-| rules | 127 | not calibrated: every guess is 0.70-0.85 confident, 24% correct | theta 0.8 makes it worse (precision 0.08). |
+| LLM (Flash-Lite) | 179 | confidence is informative: 0.85-0.95 bin is 70% correct (n=33), 0.95-1.0 bin is 99% correct (n=162) | theta 0.95: wasted 11 to 1, precision 0.94 to 0.99, recall 0.64 to 0.56, est. saving 155 s to 136 s. Any theta up to 0.9 changes nothing (the model never reports below 0.85). |
+| rules | 127 | not calibrated: every guess is 0.70-0.85 confident, 30% correct | theta 0.8 makes it worse (precision 0.13). |
 | mined | 119 | overconfident: 0.85-0.95 bin is 0% correct (n=50); 0.95+ bin 25% (n=40) | no useful threshold. |
 
 Reading: a confidence gate is a good safety valve for an LLM guesser (nearly all the waste for a modest loss of
@@ -215,6 +215,22 @@ speculation. 0 early side effects.
 Reading: **with a real Pro agent, speculation does pay when tools are slow** (here simulated 1-3 s): the CI excludes zero.
 Compare F/G (same Pro agent, real tools of about 0.35 s): 0.98-1.01x. The difference is the tool latency there is to hide,
 as H1 predicts. Limits: the tools are mock (simulated latency), and the agent makes one call per turn.
+
+## Demo 3 and an unfinished experiment (Dec 2)
+
+`demo_breakeven.py` (offline, about 40 s, no key): same task, same scripted agent (1.5 s think), same rule guesser; only
+the tool speed changes. Slow tools (1.5 to 2 s per call): 14.0 s to 9.5 s, 32% faster. Fast tools (0.15 to 0.2 s per
+call): 8.2 s to 7.7 s, 6% faster. Same answer in both. This shows live why a real Pro agent on fast real tools gets about
+nothing (F, 0.98x).
+
+Latencies of candidate real tools (3 tries each, Dec 2): PubMed, Crossref, OpenAlex, Wikidata search, Open Library all
+0.2 to 0.6 s; arXiv API returned HTTP 403; Gutendex timed out. The only real read-only tool that takes seconds is a
+full-article Wikipedia fetch (16 timings: median about 1.95 s, range 0.7 to 7 s), which also hit Wikipedia's rate limit
+(HTTP 429) when we timed many in a row. That median supports the 1 to 3 s used for the mock tools in setup 3.
+
+`slow_tools.py` + `exp_slow_tools.py` (Pro or Flash-Lite agent on whole-article fetches, three stacked modes) were built and
+piloted, but **not completed**: the Flash-Lite run stopped at 24 of 36 runs when `gemini-3.1-flash-lite` hit its 500 requests
+a day cap, the Pro cap was already used, and Wikipedia rate-limited the heavy fetches. No result from it is used anywhere.
 
 ## Headline results beyond the hypotheses
 

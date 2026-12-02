@@ -1,0 +1,28 @@
+task,mode,agent_model,seconds,correct,agent_turns,calls,injected_calls,launched,hits,too_late,wasted,fetch_mean_s,fetch_n,answer,rep
+slow_llm,spec,gemini-3.1-flash-lite,3.93,True,3,2,0,0,0,1,0,0.66,1,"The first three sections of the Wikipedia article ""Large language model"" are:
+
+1. History
+2. Dataset preprocessing
+3. Training",0
+slow_two_cities,skip,gemini-3.1-flash-lite,11.681,True,2,2,2,0,0,0,0,0.87,2,"The Wikipedia articles for ""Denver"" and ""Seattle"" have the following number of sections:
+
+*   **Denver:** 18 sections
+*   **Seattle:** 21 sections",0
+slow_two_cities,spec,gemini-3.1-flash-lite,13.226,True,3,4,0,0,0,1,0,2.81,2,"The articles for ""Denver"" and ""Seattle"" have the following number of sections:
+
+*   **Denver:** 18 sections
+*   **Seattle:** 21 sections",0
+slow_two_cities,baseline,gemini-3.1-flash-lite,4.222,True,3,4,0,0,0,0,0,0.71,2,"I have searched Wikipedia for ""Denver"" and ""Seattle"" and fetched their full articles. Here is the section count for each:
+
+*   **Denver:** The article has **18** sections.
+*   **Seattle:** The article has **21** sections.",0
+slow_llm,skip,gemini-3.1-flash-lite,3.696,True,2,1,1,0,0,0,0,0.55,1,"The first three sections of the ""Large language model"" Wikipedia article are:
+
+1.  **mw-toc-heading** (Table of Contents)
+2.  **History**
+3.  **Dataset preprocessing**",0
+slow_llm,baseline,gemini-3.1-flash-lite,5.281,True,3,2,0,0,0,0,0,0.87,1,"The first three sections of the Wikipedia article for ""Large language model"" are:
+
+1. History
+2. Dataset preprocessing
+3. Training",0
