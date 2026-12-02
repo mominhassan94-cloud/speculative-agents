@@ -108,6 +108,29 @@ arrived after the agent had already moved on (it takes about 1 s, against 1.5 s 
 with a fixed think time (a real LLM agent thinks longer and more variably), 6 tasks, 5 reps, and public APIs that
 cache repeated requests, so the baseline latencies may be lower than a cold call.
 
+## Extra experiment F: a real Gemini Pro agent on the real tools (small run)
+
+`python exp_real_tools.py --reps 3 --agent gemini --agent-model gemini-pro-latest --tasks weather_2,wiki_two`.
+Results: `workspace/results/real_tools_gemini_20261201_230458.csv` (+ `.events.jsonl`). Agent: `gemini-pro-latest`;
+guesser: `gemini-3.1-flash-lite` (both printed at start). 2 tasks x 2 modes (baseline, LLM guesser) x 3 reps = 12 runs,
+order shuffled within each rep. Recounted from the raw CSV (booleans counted as the text "True").
+
+| mode | runs | mean seconds | paired speedup (geo-mean, range) | mean saved per run (95% CI, bootstrap) | faster than baseline | hits / launched | too late |
+|---|---|---|---|---|---|---|---|
+| baseline | 6 | 16.93 | - | - | - | - | - |
+| LLM guesser | 6 | 17.22 | 0.98x (0.92 to 1.09) | -0.30 s (-1.04 to 0.53) | 2 of 6 | 13 / 18 | 0 |
+
+All 12 runs answered correctly with 4 tool calls each. Per task (paired speedup per rep): weather_2 0.92 / 0.94 / 1.09,
+wiki_two 1.03 / 0.97 / 0.96. Real tool calls averaged 0.36 s. The runtime's own estimate of time saved is 2.31 s over
+the 6 LLM runs (about 0.4 s per run, about 2%).
+
+Reading: **no measurable gain with a real Pro agent on fast real tools.** This is what the latency model predicts: each
+Pro turn takes about 3-4 s, so the 0.3-0.5 s tool calls that speculation can hide are about 2% of the run, well inside
+the run-to-run noise of the Pro agent (about +/-1.5 s). The guesser was usually right (13 of 18 hits, none too late),
+so the limit here is how little tool time there is to hide, not guess accuracy. Speculation pays off when tool latency
+is a large share of the agent's step time (the mock-tool sweeps, experiment E's 1.5 s scripted think time). Limits:
+n = 6 pairs, 2 tasks; not powered to detect a ~2% effect.
+
 ## Headline results beyond the hypotheses
 
 - **Held-out, live Gemini Flash-Lite guesser with a scripted agent (setup 2, 8 of 12 tasks x 10 reps, 435 runs, all correct):** oracle 1.31x, Gemini
@@ -117,5 +140,5 @@ cache repeated requests, so the baseline latencies may be lower than a cold call
 ## Not done
 
 - H6 threshold sweep; 4 of 12 held-out tasks live; most of live setup 3 (Pro cap of 250 requests/day).
-- No experiment on real (non-mock) tools.
+- Real tools: done with a scripted agent (E) and a small Pro-agent run (F, 12 runs, 2 tasks); the Pro-agent arm is too small to detect a ~2% effect.
 - Live runs are small (tens to hundreds of runs); no confidence intervals were computed here.
