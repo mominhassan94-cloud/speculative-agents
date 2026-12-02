@@ -41,13 +41,13 @@ Supported: H1, H2, H3, H6 (LLM guesser only), H7, H8, H9, H10. Refuted: H4 (mine
 
 ## Do now (Khizar)
 
-- [ ] `git pull`, then `pip install -r requirements.txt`.
-- [ ] **Run the real Gemini agent arm on real tools** (the one missing experiment: does the gain hold with a real
+- [x] `git pull`, then `pip install -r requirements.txt`.
+- [x] **Run the real Gemini agent arm on real tools** (the one missing experiment: does the gain hold with a real
       agent's think time?):
       `python exp_real_tools.py --reps 3 --agent gemini --agent-model gemini-pro-latest`
       Start small with `--tasks weather_2,wiki_two` to stay under the Pro 250/day cap. Drop `--agent-model` for a
       cheaper Flash-Lite agent. It prints the agent and guesser model at the start; check them.
-- [ ] Recount the CSV yourself (paired speedup vs baseline, correctness, hits/launched, too_late) and add a short
+- [x] Recount the CSV yourself (paired speedup vs baseline, correctness, hits/launched, too_late) and add a short
       section to `workspace/VERDICTS.md`. Count booleans as the text "True"/"False" (we mis-summed once).
 - [ ] If quota allows: the 4 missing held-out tasks and the rest of live setup 3.
 - [ ] Read `workspace/VERDICTS.md` and say here if any verdict looks wrong.
@@ -68,3 +68,4 @@ Supported: H1, H2, H3, H6 (LLM guesser only), H7, H8, H9, H10. Refuted: H4 (mine
 ## Log (newest last; one line per push: who, what, commit)
 
 - Dec 1 22:5x Momin+Claude: added this file, experiments A-E, VERDICTS.md (up to `166d079`).
+- Dec 1 23:1x Khizar+Claude: experiment F, Pro agent on real tools (weather_2, wiki_two, 3 reps, 12 runs): all correct, 0.98x (no measurable gain; tools are about 2% of a Pro run), section added to `VERDICTS.md`.
