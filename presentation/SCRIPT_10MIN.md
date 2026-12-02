@@ -4,11 +4,33 @@ You will see 13 slides in a row. Headings below say "N of 13" (the order on scre
 21-slide deck (the 8 hidden slides are 5, 7, 10, 11, 12, 13, 18, 21, so the full-deck numbers have gaps). About 8:30 at a calm pace.
 Each line is one breath. **KEY POINTS** are your cue if you lose your place. **DO** is something to click or run.
 
+## Who presents which slide
+| On screen | Full deck # | Slide | Who | Time |
+|---|---|---|---|---|
+| 1 | 1 | Title | **Momin** | 0:20 |
+| 2 | 2 | Agents wait on tools | **Momin** | 0:40 |
+| 3 | 3 | The idea | **Momin** | 0:45 |
+| 4 | 4 | Where the time goes | **Momin** | 0:45 |
+| 5 | 6 | Safety rules | **Momin** | 0:25 |
+| 6 | 8 | Speed | **Momin** | 0:45 |
+| 7 | 9 | Rules and mined patterns don't transfer | **Momin** | 0:35 |
+| | | *handoff: "Khizar will take you through safety and the real-tools results."* | | |
+| 8 | 14 | The obvious defense fails | **Khizar** | 0:50 |
+| 9 | 15 | Demo 2 | **Khizar** (runs `python3 demo_injection.py`) | 0:40 |
+| 10 | 16 | Demo 3 | **Khizar** (runs `python3 demo_breakeven.py`) | 1:10 |
+| 11 | 17 | Real agents and real tools | **Khizar** | 1:05 |
+| 12 | 19 | What to remember | **Both** (Momin says takeaway 1, Khizar 2 and 3, then both say thanks) | 0:30 |
+| 13 | 20 | Thank you / questions | **Both** | |
+
+Momin about 4:10, Khizar about 4:05, together 0:30. Questions: whoever's slide is on screen answers; Khizar takes anything about
+the real Pro agent, parallel calls or turn-skipping (experiments F, G, H); Momin takes the demos, safety design and the
+mechanism.
+
 ---
 
 ## MOMIN (1 to 7 of 13)
 
-### 1 of 13: Title (full deck #1) (0:20)
+### 1 of 13: Title (full deck #1) [Momin] (0:20)
 SAY:
 Hi, we're Team The Mockingducks: Momin and Khizar.
 Our project is about making AI agents faster.
@@ -18,7 +40,7 @@ KEY POINTS
 - Names and course
 - One-line idea
 
-### 2 of 13: Agents wait on tools (full deck #2) (0:40)
+### 2 of 13: Agents wait on tools (full deck #2) [Momin] (0:40)
 SAY:
 An AI agent works in a loop. It thinks, calls a tool, waits for the result, and thinks again.
 Here's one task from our demo: comparing flight prices.
@@ -32,7 +54,7 @@ KEY POINTS
 - Next step is often predictable
 - The delays here are simulated
 
-### 3 of 13: The idea (full deck #3) (0:45)
+### 3 of 13: The idea (full deck #3) [Momin] (0:45)
 SAY:
 Here's the idea. After every tool result, a small fast model guesses the agent's next call.
 If that call is read-only and the guesser is confident, we start it right away in the background.
@@ -46,7 +68,7 @@ KEY POINTS
 - Exact match: instant result; otherwise discard
 - Zero change to what the agent sees
 
-### 4 of 13: Where the time goes (full deck #4) (0:45)
+### 4 of 13: Where the time goes (full deck #4) [Momin] (0:45)
 SAY:
 Same task, two timelines. Top: the normal agent, 14 seconds. Bottom: with speculation, 9.5.
 The purple bars are the fare lookups already running while the agent is still thinking.
@@ -60,7 +82,7 @@ KEY POINTS
 - First call can't be guessed
 - Saving = min(tool time, think time minus guesser delay)
 
-### 5 of 13: Safety rules (full deck #6) (0:25)
+### 5 of 13: Safety rules (full deck #6) [Momin] (0:25)
 SAY:
 Faster only counts if it's safe. We set three rules.
 Only read-only tools run early. A booking or an email never does.
@@ -72,7 +94,7 @@ KEY POINTS
 - Exact match or discard
 - Weak guesses never start
 
-### 6 of 13: Speed (full deck #8) (0:45)
+### 6 of 13: Speed (full deck #8) [Momin] (0:45)
 SAY:
 How much does it help? We built 26 tasks and held 12 of them back, so no guesser ever saw them.
 On those 12 tasks, 675 runs, every answer correct:
@@ -86,7 +108,7 @@ KEY POINTS
 - Perfect 1.27x, Gemini 1.13x, rules 1.04x
 - Agent scripted, guesser real
 
-### 7 of 13: Rules and mined patterns don't transfer (full deck #9) (0:35)
+### 7 of 13: Rules and mined patterns don't transfer (full deck #9) [Momin] (0:35)
 SAY:
 Why do the rules fail? They learned the tasks, not the behavior.
 Their precision drops from 57 percent on training tasks to 17 percent on new ones.
@@ -105,7 +127,7 @@ KEY POINTS
 
 ## KHIZAR (8 to 11 of 13)
 
-### 8 of 13: The obvious defense fails (full deck #14) (0:50)
+### 8 of 13: The obvious defense fails (full deck #14) [Khizar] (0:50)
 SAY:
 Here's our most interesting safety result.
 We planted an attacker page at the top of the search results.
@@ -121,7 +143,7 @@ KEY POINTS
 - URL allowlist: 0 of 10
 - Gemini fooled 5 of 10 without a trusted-site hint
 
-### 9 of 13: Demo 2 (full deck #15) (0:40)
+### 9 of 13: Demo 2 (full deck #15) [Khizar (runs the demo)] (0:40)
 DO: run `python3 demo_injection.py` (about 5 seconds)
 SAY:
 Let me show that live. Same poisoned search, three modes.
@@ -135,7 +157,7 @@ KEY POINTS
 - With rule: REFUSED
 - Answer correct either way
 
-### 10 of 13: Demo 3 (full deck #16) (1:10)
+### 10 of 13: Demo 3 (full deck #16) [Khizar (runs the demo)] (1:10)
 DO: run `python3 demo_breakeven.py` (about 40 seconds) and talk while it prints
 SAY:
 Now the question you're probably asking: does it help on real tools?
@@ -149,7 +171,7 @@ KEY POINTS
 - Fast tools: 6% faster
 - Same agent, same guesser, only tool speed differs
 
-### 11 of 13: Real agents and real tools (full deck #17) (1:05)
+### 11 of 13: Real agents and real tools (full deck #17) [Khizar] (1:05)
 SAY:
 And that's what we saw with a real agent.
 A real Gemini Pro agent on real Open-Meteo and Wikipedia tools: 0.98 times. No gain.
@@ -170,7 +192,7 @@ KEY POINTS
 
 ## BOTH
 
-### 12 of 13: What to remember (full deck #19) (0:30)
+### 12 of 13: What to remember (full deck #19) [Momin and Khizar] (0:30)
 SAY (Momin):
 Three things to remember.
 One: speculation helps when there is tool time to hide, and we measured exactly where that stops.
@@ -185,7 +207,7 @@ KEY POINTS
 - The guesser is what matters
 - Obvious safety check isn't enough; use an allowlist
 
-### 13 of 13: Thank you (full deck #20)
+### 13 of 13: Thank you (full deck #20) [Both]
 Leave it up for questions.
 
 ---
