@@ -1,0 +1,70 @@
+# Regroup: where we are and what is left (started Dec 1, 10:55 PM CST)
+
+Shared coordination page. Pull, read the **Do now** list, tick things off, and add a line to the **Log** at the bottom
+whenever you push. Keep edits to this file small so we do not conflict.
+
+## One-sentence claim
+
+We guess an agent's next read-only tool call and start it early while the agent is still thinking. On a hit the agent
+skips the wait; on a miss we discard the result. The agent's answers do not change.
+
+## What is done
+
+**Khizar (Nov 23 to Dec 1):** Gemini agent and guesser; 26 tasks with a train / held-out split; the 10,920-run sweep,
+latency model fit and break-even heatmaps; stale-cache hazard and fix (H8); adversary, canary and lossless checks
+(H7, H9, H10); the mined speculator (H3, H4); live runs on train (setup 3, 55 of 126 runs) and held-out (setup 2,
+8 of 12 tasks, 435 runs).
+
+**Momin + Claude (Dec 1 evening), all on `main`:**
+
+| What | Where | Result |
+|---|---|---|
+| Injection safety demo | `demo_injection.py` | naive speculator fetches the attacker page; provenance rule refuses it |
+| Hypothesis verdicts H1-H10 | `workspace/VERDICTS.md` | recounted from the raw CSVs |
+| A: is substring provenance enough? | `exp_provenance.py` | No: attacker fetched 10/10 with substring-only; 0/10 with URL allowlist; no hits lost |
+| B: can the live LLM guesser be fooled? | `exp_llm_injection.py` | 0/60 with a "trusted site" hint in the task; fooled 5/10 without it (hotel task 5/5) |
+| C: is guesser confidence trustworthy (H6)? | `exp_calibration.py`, `workspace/figures/h6_threshold.png` | LLM yes (threshold 0.95: wasted launches 11 to 1, precision 0.94 to 0.99); rules and mined no |
+| D: token cost | in `VERDICTS.md` | about 2.1-2.6k guesser tokens per run, about 1.6-1.8k per second saved |
+| E: real tools (Open-Meteo, Wikipedia) | `real_tools.py`, `exp_real_tools.py` | 90 runs, all correct; LLM guesser 1.08x, oracle 1.10x (scripted agent, 1.5 s think time) |
+
+## Verdicts (details and evidence in `workspace/VERDICTS.md`)
+
+Supported: H1, H2, H3, H6 (LLM guesser only), H7, H8, H9, H10. Refuted: H4 (mined ties rules held-out), H5 as stated
+(the LLM guesser keeps its accuracy on unseen tasks).
+
+## Corrections you should know about
+
+- The held-out live run (setup 2) used a **scripted agent**, not a real Gemini agent. Its 1.14x is a real guesser
+  against a scripted agent. The only real-Pro-agent data is setup 3 (n=18, about 7%, no CI).
+- `exp_real_tools.py --agent gemini` used to run the Pro agent because `.env` sets `GEMINI_MODEL=gemini-pro-latest`.
+  Fixed in `166d079`: the agent model is now explicit (`--agent-model`), default Flash-Lite.
+
+## Do now (Khizar)
+
+- [ ] `git pull`, then `pip install -r requirements.txt`.
+- [ ] **Run the real Gemini agent arm on real tools** (the one missing experiment: does the gain hold with a real
+      agent's think time?):
+      `python exp_real_tools.py --reps 3 --agent gemini --agent-model gemini-pro-latest`
+      Start small with `--tasks weather_2,wiki_two` to stay under the Pro 250/day cap. Drop `--agent-model` for a
+      cheaper Flash-Lite agent. It prints the agent and guesser model at the start; check them.
+- [ ] Recount the CSV yourself (paired speedup vs baseline, correctness, hits/launched, too_late) and add a short
+      section to `workspace/VERDICTS.md`. Count booleans as the text "True"/"False" (we mis-summed once).
+- [ ] If quota allows: the 4 missing held-out tasks and the rest of live setup 3.
+- [ ] Read `workspace/VERDICTS.md` and say here if any verdict looks wrong.
+
+## Do now (Momin + Claude)
+
+- [ ] Learn every number in `VERDICTS.md` (the plan says both of us explain every number unaided).
+- [ ] Run `python demo.py` and `python demo_injection.py` once end to end.
+- [ ] Build the slides last: problem, idea, safety design, setup, speed results, generalization (rules vs LLM),
+      safety results (A and B), limits.
+
+## Honest limits (say them in the talk)
+
+- The main evaluations use mock tools with simulated latency; only experiment E uses real tools, with a scripted agent.
+- Live samples are small (tens to hundreds of runs); threshold analysis (C) is an offline replay, not a re-run.
+- The README still has no results section; the allowlist only helps if an attacker cannot host on an allowlisted site.
+
+## Log (newest last; one line per push: who, what, commit)
+
+- Dec 1 22:5x Momin+Claude: added this file, experiments A-E, VERDICTS.md (up to `166d079`).
