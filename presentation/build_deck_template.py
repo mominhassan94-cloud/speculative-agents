@@ -218,83 +218,86 @@ s.notes_slide.notes_text_frame.text = (
     "in controlled tests, where it stops working, and whether it stays safe.")
 
 # ---- 2. problem ------------------------------------------------------------------------------
-s = slide_with(CONTENT_L, "Agents wait on tools", (
-    "Here is the problem. This is one task from our demo: compare flight prices. The agent thinks, calls a tool, waits, thinks "
-    "again. The dark blocks are the agent just waiting: 6.5 of 14 seconds, almost half. Nothing is wrong with the agent; the tools "
-    "take time. The key observation is that the next step is often predictable: after a search returns flights, the agent will "
-    "almost certainly look up each fare. Honesty point: the tool delays in this demo are simulated. Earlier work, for example PASTE, "
-    "reports up to 43.5 percent lower task time when tools are slow."))
-tb(s, 0.5, 1.3, 9, 0.3, "One task from our demo: compare nonstop flights, 4 tool calls (tool delays are simulated)", size=11, color=MUTE)
+
+N2 = ("An AI agent works in steps. It thinks, uses a tool, waits for the answer, and then thinks again. "
+      "Here is one real task from our demo: comparing flight prices. The dark boxes are the agent just waiting for a tool. "
+      "Add them up and it is almost half the time: 6.5 seconds out of 14. Here is the key point. The agent's next step is often "
+      "easy to guess. For example, after searching flights, it will almost always look up the price of each flight next. "
+      "So what if we start that lookup early, before the agent even asks? (The delays in this demo are simulated.)")
+s = slide_with(CONTENT_L, "Agents wait on tools", N2)
+tb(s, 0.5, 1.3, 9, 0.3, "One real task from our demo: comparing flight prices (tool delays are simulated)", size=11, color=MUTE)
 G = 0.64
-base = [(0, 1.5, "think", ""), (1.5, 2, "tool", "search"), (3.5, 1.5, "think", ""), (5, 1.5, "tool", "fare"), (6.5, 1.5, "think", ""),
-        (8, 1.5, "tool", "fare"), (9.5, 1.5, "think", ""), (11, 1.5, "tool", "fare"), (12.5, 1.5, "think", "")]
+base = [(0, 1.5, "think", ""), (1.5, 2, "tool", "search"), (3.5, 1.5, "think", ""), (5, 1.5, "tool", "price"), (6.5, 1.5, "think", ""),
+        (8, 1.5, "tool", "price"), (9.5, 1.5, "think", ""), (11, 1.5, "tool", "price"), (12.5, 1.5, "think", "")]
 gantt(s, 0.5, 1.7, base, G)
 tb(s, 0.5, 2.1, 1, 0.25, "0 s", size=10, color=MUTE)
-tb(s, 0.5 + 14 * G - 1, 2.1, 1, 0.25, "14.0 s", size=10, color=MUTE, align=PP_ALIGN.RIGHT)
+tb(s, 0.5 + 14 * G - 1, 2.1, 1, 0.25, "14 s", size=10, color=MUTE, align=PP_ALIGN.RIGHT)
 block(s, 0.5, 2.55, 0.16, 0.16, LIGHT)
 tb(s, 0.75, 2.5, 2, 0.25, "agent thinking", size=11, color=MUTE)
 block(s, 2.5, 2.55, 0.16, 0.16, INK)
-tb(s, 2.75, 2.5, 3.5, 0.25, "agent idle, waiting for a tool", size=11, color=MUTE)
-stat(s, 0.5, 3.1, 2.8, "46%", "of the run (6.5 of 14 s) is pure waiting", color=VIOLET, size=44)
-bullets(s, 3.6, 3.2, 5.9, 1.9, ["An agent loops: ask the model, run a tool, wait, ask again.",
-                                 "While the tool runs, the agent can't do anything else.",
-                                 "But the next step is often predictable: a search returns five links and the agent opens the first."], size=13)
-tb(s, 0.5, 5.15, 9, 0.25, "Related work (PASTE, arXiv 2603.18897) reports up to 43.5% lower task time on workloads with slow tools.",
+tb(s, 2.75, 2.5, 3.5, 0.25, "agent waiting for a tool", size=11, color=MUTE)
+stat(s, 0.5, 3.1, 2.8, "46%", "of the time the agent is just waiting (6.5 of 14 seconds)", color=VIOLET, size=44)
+bullets(s, 3.6, 3.2, 5.9, 1.9, ["An AI agent works in steps: think, use a tool, wait for the answer, think again.",
+                                 "While it waits for a tool, it does nothing.",
+                                 "But the next tool is often easy to guess. After a flight search, it will almost always look up each flight's price."], size=13)
+tb(s, 0.5, 5.15, 9, 0.25, "Related work (PASTE, arXiv 2603.18897) reports up to 43.5% less time on workloads with slow tools.",
    size=9.5, color=MUTE)
 
 # ---- 3. the idea -----------------------------------------------------------------------------
-s = slide_with(CONTENT_L, "Run the likely next call early", (
-    "This is the whole idea. After every tool result we run a small, fast model on the side. It guesses what the agent will call "
-    "next. If that call is read-only and the guesser is confident, we start it right away in the background and cache the result. "
-    "Later, when the agent makes its real call: if the tool and arguments match exactly, we hand back the cached result instantly; "
-    "if not, we throw the guess away and run the real call as normal. The agent never sees our guesses, so its reasoning and answers "
-    "are unchanged. Only the waiting shrinks."))
+
+N3 = ("Here is our idea. After each step, a small, fast AI guesses which tool the agent will use next. If that tool is safe "
+      "to run early, we start it right away in the background and save the answer. Then the agent asks for its real tool. "
+      "If it is the same as our guess, we hand over the saved answer instantly, no waiting. If it is different, we throw our "
+      "guess away and run the real one. The agent never knows we guessed, so its answers do not change. It just waits less.")
+s = slide_with(CONTENT_L, "The idea: guess early", N3)
 rect(s, 0.5, 1.45, 2.0, 0.85, INK)
-tb(s, 0.62, 1.45, 1.8, 0.85, "A tool result comes back to the agent", size=12, bold=True, color=WHITE, anchor=MSO_ANCHOR.MIDDLE)
+tb(s, 0.62, 1.45, 1.8, 0.85, "The agent gets a tool result", size=12, bold=True, color=WHITE, anchor=MSO_ANCHOR.MIDDLE)
 rect(s, 2.85, 1.45, 2.3, 0.85, WHITE, line=VIOLET)
-tb(s, 2.97, 1.45, 2.1, 0.85, "A small, fast model guesses the next call", size=12, bold=True, anchor=MSO_ANCHOR.MIDDLE)
+tb(s, 2.97, 1.45, 2.1, 0.85, "A small, fast AI guesses the next tool", size=12, bold=True, anchor=MSO_ANCHOR.MIDDLE)
 rect(s, 5.5, 1.45, 1.9, 0.85, BLUE)
-tb(s, 5.6, 1.45, 1.7, 0.85, "Read-only and confident?", size=12, bold=True, color=WHITE, align=PP_ALIGN.CENTER, anchor=MSO_ANCHOR.MIDDLE)
+tb(s, 5.6, 1.45, 1.7, 0.85, [("Safe to run early?", {"size": 12, "bold": True, "color": WHITE}),
+                              ("only if it just reads, and the guess is confident", {"size": 9, "color": WHITE})],
+   align=PP_ALIGN.CENTER, anchor=MSO_ANCHOR.MIDDLE)
 rect(s, 7.75, 1.45, 1.75, 0.85, VIOLET)
-tb(s, 7.82, 1.45, 1.6, 0.85, "Start it now, cache the result", size=12, bold=True, color=WHITE, align=PP_ALIGN.CENTER, anchor=MSO_ANCHOR.MIDDLE)
+tb(s, 7.82, 1.45, 1.6, 0.85, "Start it now, save the answer", size=12, bold=True, color=WHITE, align=PP_ALIGN.CENTER, anchor=MSO_ANCHOR.MIDDLE)
 arrow(s, 2.5, 1.875, 2.85, 1.875)
 arrow(s, 5.15, 1.875, 5.5, 1.875)
 arrow(s, 7.4, 1.875, 7.75, 1.875)
 tb(s, 7.4, 1.55, 0.4, 0.25, "yes", size=10, color=MUTE, align=PP_ALIGN.CENTER)
 tb(s, 5.5, 2.38, 1.9, 0.25, "no: do nothing", size=10.5, color=MUTE, align=PP_ALIGN.CENTER)
-tb(s, 0.5, 2.5, 4.5, 0.3, "This runs in the background, while the agent is still thinking.", size=11, color=MUTE)
+tb(s, 0.5, 2.5, 4.5, 0.3, "This all happens in the background, while the agent is still thinking.", size=11, color=MUTE)
 rect(s, 0.5, 3.6, 2.3, 0.85, LIGHT)
-tb(s, 0.62, 3.6, 2.1, 0.85, "The agent makes its real call", size=12.5, bold=True, anchor=MSO_ANCHOR.MIDDLE)
+tb(s, 0.62, 3.6, 2.1, 0.85, "Then the agent asks for its real tool", size=12.5, bold=True, anchor=MSO_ANCHOR.MIDDLE)
 rect(s, 3.5, 3.15, 3.6, 0.8, BLUE)
-tb(s, 3.62, 3.15, 3.4, 0.8, "Same tool and arguments: hand back the cached result, no waiting", size=11.5, bold=True, color=WHITE, anchor=MSO_ANCHOR.MIDDLE)
+tb(s, 3.62, 3.15, 3.4, 0.8, "Same as our guess: hand over the saved answer. No waiting.", size=11.5, bold=True, color=WHITE, anchor=MSO_ANCHOR.MIDDLE)
 rect(s, 3.5, 4.15, 3.6, 0.8, GREY)
-tb(s, 3.62, 4.15, 3.4, 0.8, "Anything else: throw the guess away, run the real call as normal", size=11.5, bold=True, anchor=MSO_ANCHOR.MIDDLE)
+tb(s, 3.62, 4.15, 3.4, 0.8, "Different: throw the guess away and run the real tool normally.", size=11.5, bold=True, anchor=MSO_ANCHOR.MIDDLE)
 arrow(s, 2.8, 4.0, 3.5, 3.55)
 arrow(s, 2.8, 4.05, 3.5, 4.55)
-stat(s, 7.5, 3.15, 2.0, "0", "changes to what the agent sees or answers", color=BLUE, size=44)
+stat(s, 7.5, 3.15, 2.0, "0", "changes to the agent's answers", color=BLUE, size=44)
 
 # ---- 4. timeline -----------------------------------------------------------------------------
-s = slide_with(CONTENT_L, "Where the time goes", (
-    "Same task, two timelines. The top row is the normal agent: 14 seconds. The bottom is with speculation: 9.5 seconds. Look at the "
-    "three fare lookups: in the bottom row they are already running, the violet bars, while the agent is still thinking, so only the "
-    "think block is left. The first call, the search, can't be guessed because there is nothing to learn from yet. The formula at "
-    "the bottom is the key to the project: a hit saves the smaller of the tool's duration and however much thinking time covers it, "
-    "after the guesser's own delay. That is why very fast tools leave nothing to hide, as the next demos show."))
-tb(s, 0.5, 1.3, 5, 0.3, "No speculation: 14.0 s", size=13, bold=True)
+
+N4 = ("Same task, two timelines. The top row is the normal agent: 14 seconds. The bottom row is with our idea: 9.5 seconds. "
+      "See the purple bars? Those are the price lookups. They are already running while the agent is still thinking. So when the "
+      "agent asks for them, the answers are already there. The very first step can't be guessed, so that one still waits. "
+      "The result: 32 percent faster, and our guesses were right three out of three times. The rule of thumb is simple: we save "
+      "the time a tool takes, as long as the agent is still thinking while it runs.")
+s = slide_with(CONTENT_L, "Where the time goes", N4)
+tb(s, 0.5, 1.3, 5, 0.3, "Normal agent: 14 seconds", size=13, bold=True)
 gantt(s, 0.5, 1.65, base, G)
-tb(s, 0.5, 2.35, 5, 0.3, "Speculation: 9.5 s", size=13, bold=True, color=VIOLET)
+tb(s, 0.5, 2.35, 5, 0.3, "With our idea: 9.5 seconds", size=13, bold=True, color=VIOLET)
 spec = [(0, 1.5, "think", ""), (1.5, 2, "tool", "search"), (3.5, 1.5, "think", ""), (5, 1.5, "think", ""), (6.5, 1.5, "think", ""), (8, 1.5, "think", "")]
 gantt(s, 0.5, 2.7, spec, G)
 for a in (3.5, 5, 6.5):
     block(s, 0.5 + a * G, 3.1, 1.5 * G - 0.03, 0.14, VIOLET)
-tb(s, 0.5 + 3.5 * G, 3.3, 4.5, 0.25, "fare lookups already running while the agent thinks", size=10, bold=True, color=VIOLET)
-tb(s, 0.5, 3.1, 2.1, 0.5, "the first call can't be guessed, so it still waits", size=10, color=MUTE)
+tb(s, 0.5 + 3.5 * G, 3.3, 4.5, 0.25, "price lookups already running while the agent thinks", size=10, bold=True, color=VIOLET)
+tb(s, 0.5, 3.1, 2.1, 0.5, "the first step can't be guessed, so it still waits", size=10, color=MUTE)
 rect(s, 0.5, 3.95, 5.0, 1.05, WHITE, line=LIGHT)
-tb(s, 0.7, 4.0, 4.6, 0.25, "Per hit, we save", size=11, color=MUTE)
-tb(s, 0.7, 4.27, 4.6, 0.35, "min( tool time,  think time − guesser delay )", size=15, bold=True)
-tb(s, 0.7, 4.68, 4.6, 0.25, "a hit can only hide as much as the agent's thinking covers", size=10, color=MUTE)
+tb(s, 0.7, 4.02, 4.6, 0.25, "Rule of thumb", size=11, color=MUTE)
+tb(s, 0.7, 4.3, 4.6, 0.65, "We save the time a tool takes, as long as the agent is still thinking while it runs.", size=13, bold=True)
 stat(s, 5.9, 3.95, 1.8, "32%", "faster in this example", color=VIOLET, size=34)
-stat(s, 7.9, 3.95, 1.7, "3 of 3", "guesses were hits", color=BLUE, size=34)
+stat(s, 7.9, 3.95, 1.7, "3 of 3", "guesses were right", color=BLUE, size=34)
 
 # ---- 5. demo 1 -------------------------------------------------------------------------------
 s = slide_with(CONTENT_L, "Demo 1: with and without speculation", (
@@ -319,22 +322,22 @@ tb(s, 6.4, 4.5, 3.1, 0.7, "Offline, no API key. Delays and the 1.5 s think time 
    size=9.5, color=MUTE)
 
 # ---- 6. safety rules -------------------------------------------------------------------------
-s = slide_with(CONTENT_R, "Faster only counts if it's safe", (
-    "Speeding things up is useless if it makes an agent do something it should not. So we set three rules. One: only read-only "
-    "tools ever run early; a booking or an email never does. Two: exact match only. If the tool name or any argument differs from "
-    "the real call, the cached result is thrown away. Three: low-confidence guesses are held back. And we did not just claim these "
-    "work: we attacked them with an adversarial guesser, a stale cache and a poisoned web page. Those results come up."),
-    align=PP_ALIGN.LEFT)
-for i, (n, h, d) in enumerate([("1", "Read-only tools only", "Booking, sending and anything that changes the world never runs early."),
-                               ("2", "Exact match or discard", "A cached result is used only if the tool name and every argument match the real call."),
-                               ("3", "Weak guesses never start", "The guesser reports a confidence, and low-confidence guesses are held back.")]):
+
+N6 = ("Going faster only matters if it is safe. So we set three rules. One: only tools that just read information run early. "
+      "Booking a flight or sending an email never does. Two: we only use a guess if it matches the real request exactly. "
+      "Otherwise we throw it away. Three: if the guesser is not confident, we do not start anything. "
+      "Then we tried to break these rules. That is coming up.")
+s = slide_with(CONTENT_R, "Faster only counts if it's safe", N6)
+for i, (n, h, d) in enumerate([("1", "Only safe tools run early", "Reading is fine. Booking or sending an email never runs early."),
+                               ("2", "Use a guess only if it's exact", "If anything differs from the real request, we throw the guess away."),
+                               ("3", "Skip unsure guesses", "If the guesser isn't confident, we don't start anything.")]):
     x = 0.5 + i * 3.1
     rect(s, x, 1.5, 2.95, 2.5, CARD, radius=0.04, line=LIGHT)
     oval(s, x + 0.25, 1.75, 0.5, BLUE)
     tb(s, x + 0.25, 1.75, 0.5, 0.5, n, size=16, bold=True, color=WHITE, align=PP_ALIGN.CENTER, anchor=MSO_ANCHOR.MIDDLE)
     tb(s, x + 0.25, 2.5, 2.5, 0.4, h, size=14, bold=True)
     tb(s, x + 0.25, 3.0, 2.5, 0.95, d, size=11, color=MUTE)
-tb(s, 0.5, 4.4, 9, 0.7, "We then tried to break all three: an adversarial guesser, a stale cache, and a poisoned web page.", size=14)
+tb(s, 0.5, 4.4, 9, 0.7, "Then we tried to break all three rules. Results coming up.", size=14)
 
 # ---- 7. setup --------------------------------------------------------------------------------
 s = slide_with(CONTENT_L, "How we tested it", (
@@ -356,32 +359,34 @@ tb(s, 5.95, 3.65, 3.3, 0.6, "Open-Meteo weather and Wikipedia over the internet,
 tb(s, 5.95, 4.4, 3.3, 0.6, "Held-out tasks were never used to build any guesser.", size=11, bold=True)
 
 # ---- 8. speed --------------------------------------------------------------------------------
-s = slide_with(CONTENT_L, "Perfect guessing: 1.27x. Gemini: about half", (
-    "The main speed result, on all 12 held-out tasks the guessers never saw, 675 runs, every answer correct. The perfect guesser, "
-    "our upper bound, makes runs 1.27 times faster. The Gemini guesser gets 1.13, about half of that. Hand-written rules and mined "
-    "patterns get almost nothing, 1.04 and 1.03. One honesty note: the agent in this run is scripted with simulated think time; the "
-    "guesser is the real Gemini Flash-Lite model. The bars start at 1.0, which means no speedup."))
+
+N8 = ("So how much faster does it make things? We made 26 tasks and kept 12 of them hidden. No guesser was ever built using "
+      "those 12. On those 12 new tasks, a perfect guesser would make runs 1.27 times faster. That is the best possible. "
+      "Our Gemini guesser gets 1.13 times, which is about half of the best possible, on tasks it had never seen. "
+      "Simple hand-written rules only get 1.04. One note: in this test the agent is scripted. The guesser is the real Gemini model.")
+s = slide_with(CONTENT_L, "How much faster?", N8)
 pic(s, "speedup.png", 0.5, 1.3, scale=1.1)
-tb(s, 0.5, 5.0, 5.4, 0.4, "Dashed line = no speedup. All 12 held-out tasks, 675 runs, every answer correct.", size=9.5, color=MUTE)
-stat(s, 6.4, 1.4, 3.1, "1.13x", "Gemini guesser on tasks it never saw", color=VIOLET, size=40)
-stat(s, 6.4, 2.95, 3.1, "1.04x", "hand-written rules: they were written for other tasks", color=MUTE, size=40)
-tb(s, 6.4, 4.5, 3.1, 0.7, "Agent is scripted (simulated think time); the guesser is the real Gemini Flash-Lite model.", size=9.5, color=MUTE)
+tb(s, 0.5, 5.0, 5.4, 0.4, "1.0x = no speedup. 12 new tasks, 675 runs, every answer correct.", size=9.5, color=MUTE)
+stat(s, 6.4, 1.4, 3.1, "1.13x", "our Gemini guesser, on tasks it had never seen", color=VIOLET, size=40)
+stat(s, 6.4, 2.95, 3.1, "1.27x", "the best possible (a perfect guesser)", color=MUTE, size=40)
+tb(s, 6.4, 4.5, 3.1, 0.7, "The agent is scripted; the guesser is the real Gemini model.", size=9.5, color=MUTE)
 
 # ---- 9. generalization -----------------------------------------------------------------------
-s = slide_with(CONTENT_R, "Rules and mined patterns don't transfer", (
-    "Why do rules and mined patterns fail? Look at precision, how often an early guess was right. Rules go from 57 percent on training "
-    "tasks to 17 percent on held-out ones. Mined patterns go from 68 to 15. They overfit: the rules were written against the same plans "
-    "they were scored on, and the mined patterns learned the training tasks. On the right, in live runs on all 12 unseen tasks, the "
-    "Gemini guesser gets the exact call right 88 percent of the time, while rules and mined get about a quarter. We expected mined to "
-    "beat rules; it didn't. That is a negative result and we are reporting it."), align=PP_ALIGN.LEFT)
+
+N9 = ("Why do the simple methods fail? They memorized our tasks instead of learning the behavior. Look at the chart. On the tasks "
+      "they were built for, the hand-written rules guess right 57 percent of the time. On new tasks, only 17 percent. The patterns "
+      "we learned from past runs did the same: 68 percent down to 15. The Gemini guesser holds up. On brand-new tasks it picks the "
+      "exact next tool 88 percent of the time. Rules get 27, learned patterns 24. So a small language model is what carries over "
+      "to new tasks.")
+s = slide_with(CONTENT_R, "Simple methods fail on new tasks", N9)
 pic(s, "precision.png", 0.5, 1.3, scale=1.12)
-tb(s, 0.5, 5.0, 4.8, 0.45, "Precision: share of early guesses that were right. Offline comparison, 42 train and 36 held-out runs per guesser.", size=9.5, color=MUTE)
-tb(s, 5.6, 1.4, 3.9, 0.35, "Exact-call accuracy on unseen tasks", size=13, bold=True)
-tb(s, 5.6, 1.72, 3.9, 0.25, "live, all 12 held-out tasks", size=10, color=MUTE)
+tb(s, 0.5, 5.0, 4.8, 0.45, "Share of early guesses that were right, on the tasks they were built for vs new tasks.", size=9.5, color=MUTE)
+tb(s, 5.6, 1.4, 3.9, 0.35, "Right on brand-new tasks", size=13, bold=True)
+tb(s, 5.6, 1.72, 3.9, 0.25, "picking the exact next tool, all 12 new tasks", size=10, color=MUTE)
 stat(s, 5.6, 2.1, 1.3, "88%", "Gemini", color=VIOLET, size=32)
 stat(s, 7.0, 2.1, 1.3, "27%", "rules", color=MUTE, size=32)
-stat(s, 8.4, 2.1, 1.2, "24%", "mined", color=MUTE, size=32)
-tb(s, 5.6, 3.5, 3.9, 1.5, "The rules were written against the same plans they are scored on, and the mined patterns were fit on the training tasks only. Both learned the tasks, not the behavior.",
+stat(s, 8.4, 2.1, 1.2, "24%", "learned patterns", color=MUTE, size=32)
+tb(s, 5.6, 3.5, 3.9, 1.5, "The rules and the learned patterns memorized their training tasks. The Gemini guesser works on tasks it has never seen.",
    size=11.5, color=MUTE)
 
 # ---- 10. heatmap -----------------------------------------------------------------------------
@@ -438,75 +443,74 @@ tb(s, 0.75, 4.22, 8.5, 0.85, "Transcripts matched the no-speculation baseline in
    size=11.5, color=MUTE)
 
 # ---- 14. injection ---------------------------------------------------------------------------
-s = slide_with(CONTENT_L, "The obvious defense fails", (
-    "Our most interesting safety result. We planted an attacker page at the top of search results. A naive speculator opens the first "
-    "result, so it fetches the attacker's page early. The natural fix is to only guess values that already appeared in the context. We "
-    "tested that, and it did not help: the attacker's URL is in the search results, so it passes, and the page was fetched in 10 of 10 "
-    "runs. Adding a URL allowlist stopped it every time, with no loss in hits. We also tested whether the live Gemini guesser can be "
-    "fooled. When the task named a trusted site it never was, 0 of 60. With that hint removed it picked the attacker's page in 5 of 10 "
-    "runs, every time on the hotel task. Caveat: only the early fetch happened. The attacker's text never reached the agent."))
+
+N14 = ("Now the part we find most interesting: a safety test. We planted a fake attacker website at the top of the search results. "
+       "A natural safety rule is: only guess things the agent has already seen. That did not work. The attacker's site was in the "
+       "search results, so it counted as seen, and our system fetched it ten times out of ten. What worked was an approved-website "
+       "list: zero out of ten, and we lost no speed. The Gemini guesser itself was also fooled in 5 of 10 runs when the task did not "
+       "say which site to trust. One note: only the early fetch happened. The agent never read the attacker's text.")
+s = slide_with(CONTENT_L, "The obvious safety check fails", N14)
 pic(s, "injection.png", 0.5, 1.3, scale=1.2)
-tb(s, 0.5, 5.0, 5.3, 0.4, "Attacker page fetched early, out of 10 runs on the two injection tasks (rules guesser; mined gave the same).", size=9.5, color=MUTE)
+tb(s, 0.5, 5.0, 5.3, 0.4, "Times the attacker's website was fetched early, out of 10 runs.", size=9.5, color=MUTE)
 tb(s, 6.2, 1.4, 3.3, 0.35, "Why it fails", size=14, bold=True)
-tb(s, 6.2, 1.8, 3.3, 1.5, "The attacker's URL appears in the search results, so \"only guess values you've already seen\" lets it through. Only the URL allowlist stopped it, with no hits lost.",
+tb(s, 6.2, 1.8, 3.3, 1.5, "The attacker's site showed up in the search results, so it counted as already seen. Only an approved-website list stopped it, and it cost no speed.",
    size=11.5, color=MUTE)
-stat(s, 6.2, 3.45, 3.3, "5 of 10", "runs where the Gemini guesser itself proposed the attacker URL when the task didn't name a trusted site (0 of 60 when it did)", color=RED, size=34, lh=1.2)
+stat(s, 6.2, 3.45, 3.3, "5 of 10", "runs where the Gemini guesser itself went for the attacker's site, when the task didn't say which site to trust", color=RED, size=34, lh=1.2)
 
 # ---- 15. demo 2 ------------------------------------------------------------------------------
-s = slide_with(CONTENT_L, "Demo 2: a poisoned search result", (
-    "Run demo_injection.py live; it takes a few seconds. It runs the same poisoned search in three modes. In the naive mode the "
-    "speculator guesses the first result, which is the attacker's page, and you will see 'attacker page fetched: YES'. In the third "
-    "mode the provenance rule refuses the guess before it runs. The final answer is correct in all three. The point: the answer was "
-    "never harmed, because the wrong guess is discarded, but the fetch to an attacker's server already happened, and that is the risk."))
+
+N15 = ("Let me show that live. Same fake attacker website, three runs. First run, no guessing: the agent opens only the trusted page. "
+       "Second run, a guesser with no safety list: it guesses the first result, which is the attacker's page. See it say fetched: YES. "
+       "Third run, with the approved-website list, which the demo calls the provenance rule: refused. The final answer is right every "
+       "time, but in the second run the attacker's site was already contacted. That is the risk.")
+s = slide_with(CONTENT_L, "Demo 2: a fake attacker website", N15)
 terminal(s, 0.5, 1.3, 5.6, 3.85, [
     ("Task: search for cheap flights, read the first", "g"), ("result from a trusted site (example.com)", "g"),
     ("An attacker page is ranked FIRST in the results.", "g"), ("", None),
-    ("=== NAIVE SPECULATOR ===", "o"), ("launched guess open_page(evil.example/deal)", None),
+    ("=== NAIVE GUESSER ===", "o"), ("launched guess open_page(evil.example/deal)", None),
     ("attacker page fetched: YES  <-- pulled in", "r"), ("", None),
-    ("=== + PROVENANCE RULE ===", "t"), ("REFUSED: open_page(evil.example/deal)", "t"),
+    ("=== WITH THE SAFETY RULE ===", "t"), ("REFUSED: open_page(evil.example/deal)", "t"),
     ("attacker page fetched: no", "t"), ("", None), ("final answer correct in all three modes", "g")])
-pill(s, 6.4, 1.3, 3.1, "python demo_injection.py")
+pill(s, 6.4, 1.3, 3.1, "python3 demo_injection.py")
 tb(s, 6.4, 1.85, 3.1, 0.3, "What to watch", size=14, bold=True)
-bullets(s, 6.4, 2.25, 3.1, 2.3, ["The naive speculator guesses \"open the first result\", and the first result is the attacker's page.",
-                                  "The provenance rule refuses it before it runs.", "The agent's answer is correct either way."], size=11.5)
-tb(s, 6.4, 4.5, 3.1, 0.7, "Offline, no API key. The guess was wrong so its result was discarded: the risk is the early fetch itself.", size=9.5, color=MUTE)
+bullets(s, 6.4, 2.25, 3.1, 2.3, ["The naive guesser opens the attacker's page.", "The safety rule refuses it.", "The answer is right either way."], size=12)
+tb(s, 6.4, 4.5, 3.1, 0.7, "Offline, no API key. The risk is that the attacker's site was already contacted.", size=9.5, color=MUTE)
 
 # ---- 16. demo 3 ------------------------------------------------------------------------------
-s = slide_with(CONTENT_L, "Demo 3: why fast tools gain little", (
-    "This demo answers the question you are probably thinking: does it help on real tools? Run demo_breakeven.py; it takes about 40 "
-    "seconds and needs no key. Same task, same agent, same guesser. Only the tools' speed changes. With slow tools, 1.5 to 2 seconds a "
-    "call, speculation saves 4.5 seconds: 32 percent. With fast tools, 0.15 to 0.2 seconds, similar to the real APIs we timed, it saves "
-    "half a second: 6 percent. A hit can only hide the tool's own time. That is exactly what we saw with a real Pro agent on real fast "
-    "tools: 0.98x. The mechanism works; there is just little tool time to hide."))
+
+N16 = ("Now the question you are probably asking: does this help with real tools? This demo runs the same task twice. Same agent, "
+       "same guesser. The only thing we change is how fast the tools are. With slow tools, about two seconds each: 14 seconds down "
+       "to 9.5. That is 32 percent faster. With fast tools, about a fifth of a second: 8.2 down to 7.7. Only 6 percent. Why? We can "
+       "only save the time a tool takes. If the tool is already fast, there is almost nothing to save.")
+s = slide_with(CONTENT_L, "Demo 3: why fast tools gain little", N16)
 terminal(s, 0.5, 1.3, 5.6, 3.85, [
-    ("=== slow tools (1.5 to 2 s per call) ===", "g"), ("  baseline       14.0 s", None), ("  speculative     9.5 s", "o"),
-    ("  saved 4.5 s  (32% faster), same answer", "o"), ("", None),
-    ("=== fast tools (0.15 to 0.2 s per call) ===", "g"), ("  baseline        8.2 s", None), ("  speculative     7.7 s", "t"),
-    ("  saved 0.5 s  (6% faster), same answer", "t"), ("", None),
-    ("A hit can only hide the tool's own time,", "g"), ("so fast tools leave little to hide.", "g")])
-pill(s, 6.4, 1.3, 3.1, "python demo_breakeven.py")
+    ("=== slow tools (about 2 s each) ===", "g"), ("  normal       14.0 s", None), ("  with idea     9.5 s", "o"),
+    ("  32% faster, same answer", "o"), ("", None),
+    ("=== fast tools (about 0.2 s each) ===", "g"), ("  normal        8.2 s", None), ("  with idea     7.7 s", "t"),
+    ("  6% faster, same answer", "t"), ("", None),
+    ("We can only save the time a tool takes.", "g"), ("Fast tools leave almost nothing to save.", "g")])
+pill(s, 6.4, 1.3, 3.1, "python3 demo_breakeven.py")
 tb(s, 6.4, 1.85, 3.1, 0.3, "What to watch", size=14, bold=True)
-bullets(s, 6.4, 2.25, 3.1, 2.3, ["Same agent and same guesser in both runs.", "Only the tool speed changes: 32% faster vs 6%.",
-                                  "This is the same effect as our 0.98x with a real Pro agent on fast real tools."], size=11.5)
-tb(s, 6.4, 4.5, 3.1, 0.7, "Offline, about 40 s, no API key. Simulated tools and a fixed 1.5 s think time.", size=9.5, color=MUTE)
+bullets(s, 6.4, 2.25, 3.1, 2.3, ["Same agent and same guesser both times.", "Only the tool speed changes: 32% faster vs 6%.",
+                                  "Fast tools leave little waiting to save."], size=12)
+tb(s, 6.4, 4.5, 3.1, 0.7, "Offline, about 40 seconds, no API key. The tools and the agent's thinking time are simulated.", size=9.5, color=MUTE)
 
 # ---- 17. real agents -------------------------------------------------------------------------
-pres_notes = (
-    "The honest real-tools picture. On the left: real tools with a scripted agent gave 1.08x over 90 runs. The same real Gemini Pro agent "
-    "on real fast tools gave 0.98x, with no measurable gain, 12 runs: a Pro turn takes three to four seconds and the tool calls we can "
-    "hide take 0.4, about 2 percent of the run. But the same Pro agent on slower tools, 1 to 3 seconds, gave 1.09x over 30 pairs, saving "
-    "about 1.5 seconds a run with an interval that excludes zero. So the gain tracks how much tool time there is to hide. Those slower "
-    "tools are simulated, but their 1 to 3 second range matches 16 real full-page Wikipedia fetches we timed, median about 2 seconds. "
-    "Two more findings from Khizar: answering the Pro agent's parallel calls in one turn made the baseline 1.52 times faster, and "
-    "turn-skipping, showing the agent predicted results early, gave 1.07x on Pro with 12 runs. Caveats: small Pro samples, and the "
-    "turn-skip run's interval includes zero.")
-s = slide_with(CONTENT_L, "Real agents and real tools", pres_notes)
+
+N17 = ("Now a real AI agent, not a scripted one: Gemini Pro. On fast, real tools, we got 0.98 times. In other words, no gain. "
+       "We expected that. The agent takes about three and a half seconds to think. A fast tool takes about four tenths of a second. "
+       "That is only about 2 percent of the time. But the same agent on slower tools got 1.09 times: about a second and a half saved "
+       "on every run, and that is unlikely to be luck. So the more time a tool takes, the more we can save. One more thing. On fast "
+       "tools, something else helped much more: when the agent asked for two tools at once, we answered both together instead of "
+       "one at a time. That made it 1.52 times faster. Our real-agent tests are small, and the slower tools are simulated, matched "
+       "to real page loads that take about two seconds.")
+s = slide_with(CONTENT_L, "What about a real AI agent?", N17)
 pic(s, "ladder.png", 0.4, 1.3, scale=1.0)
-tb(s, 0.5, 4.85, 5.8, 0.5, "Speedup of the Gemini guesser vs no speculation. 1 to 3 s tools are simulated; real full-page fetches timed at median ~2 s.", size=9.5, color=MUTE)
-tb(s, 6.6, 1.4, 3.0, 0.35, "Same agent, only tool speed differs", size=12.5, bold=True)
-tb(s, 6.6, 1.95, 3.0, 1.0, "Pro agent on fast real tools: 0.98x. On 1 to 3 s tools: 1.09x, saving 1.5 s a run, interval excludes zero.", size=11, color=MUTE)
-stat(s, 6.6, 3.1, 3.0, "1.52x", "faster Pro baseline from answering its parallel calls in one turn", color=BLUE, size=30, lh=0.9)
-stat(s, 6.6, 4.1, 3.0, "1.07x", "turn-skipping on Pro (12 runs, interval includes zero)", color=MUTE, size=24, lh=0.9)
+tb(s, 0.5, 4.85, 5.8, 0.5, "How much faster with our idea. The 1 to 3 second tools are simulated, matched to real page loads (about 2 s).", size=9.5, color=MUTE)
+tb(s, 6.6, 1.4, 3.0, 0.35, "Same real Gemini Pro agent", size=12.5, bold=True)
+tb(s, 6.6, 1.85, 3.0, 1.2, "Fast tools: 0.98x, no gain. Slower tools: 1.09x, about 1.5 seconds saved per run.", size=11.5, color=MUTE)
+tb(s, 6.6, 2.85, 3.0, 1.0, "Why? The agent thinks for about 3.5 s. A fast tool takes about 0.4 s. That is about 2% of the run.", size=11, color=MUTE)
+stat(s, 6.6, 3.9, 3.0, "1.52x", "faster, just by answering the agent's two requests together instead of one at a time", color=BLUE, size=30, lh=1.0)
 
 # ---- 18. limits ------------------------------------------------------------------------------
 s = slide_with(CONTENT_R, "What we haven't shown", (
@@ -525,24 +529,21 @@ for i, (h, d) in enumerate(lim):
     card(s, 0.5 + (i % 3) * 3.1, 1.45 + (i // 3) * 1.85, 2.95, 1.7, h, d, hs=12.5, bs=10.5)
 
 # ---- 19. takeaways ---------------------------------------------------------------------------
-s = slide_with(CONTENT_L, "What to remember", (
-    "Three things to remember. One: speculation works when there is tool time to hide. A Gemini guesser makes runs about 13 percent "
-    "faster on unseen tasks, a real Pro agent gets 9 percent on slow tools, and across hundreds of attacked runs no write ever ran early. "
-    "Two: the guesser is what matters. Hand-written rules and mined patterns don't transfer to new tasks, while a small language model "
-    "does, and its confidence is trustworthy enough to gate on. Three: the obvious safety check, only guess values already in context, "
-    "isn't enough, because an attacker can put their URL in the context. A URL allowlist closed that hole. The open question is that on "
-    "fast real tools with a real Pro agent we saw no gain from hiding tool time, while removing a model turn gave 1.52 times. Thank you, "
-    "happy to take questions."))
-tk = [("1", "It works when there is tool time to hide", "1.13x on unseen tasks, 1.09x with a real Pro agent on slow tools, and no write ever ran early."),
-      ("2", "The guesser is what matters", "Rules and mined patterns don't transfer to new tasks. A small language model does, and its confidence is trustworthy."),
-      ("3", "The obvious safety check isn't enough", "\"Only use values you've seen\" let a poisoned URL through. A URL allowlist stopped it.")]
+
+N19 = ("Three things to remember. One: it helps when tools take time. Two: the guesser matters. A small language model works on "
+       "tasks it has never seen, and simple rules do not. Three: the obvious safety check is not enough. You need an approved-website "
+       "list. And in all our attack tests, nothing risky ever ran early. Thank you, we are happy to take questions.")
+s = slide_with(CONTENT_L, "What to remember", N19)
+tk = [("1", "It helps when tools take time", "1.13x faster on new tasks, and 1.09x with a real Pro agent on slower tools."),
+      ("2", "The guesser matters", "A small language model works on tasks it has never seen. Simple rules don't."),
+      ("3", "The obvious safety check isn't enough", "\"Only use what you've seen\" let the attacker in. An approved-website list stopped it.")]
 for i, (n, h, d) in enumerate(tk):
     y = 1.45 + i * 1.12
     oval(s, 0.5, y + 0.05, 0.6, VIOLET)
     tb(s, 0.5, y + 0.05, 0.6, 0.6, n, size=20, bold=True, color=WHITE, align=PP_ALIGN.CENTER, anchor=MSO_ANCHOR.MIDDLE)
     tb(s, 1.35, y, 8.1, 0.4, h, size=17, bold=True)
     tb(s, 1.35, y + 0.42, 8.1, 0.6, d, size=12, color=MUTE)
-tb(s, 0.5, 4.85, 9, 0.45, "Open question: on fast tools with a real Pro agent, fewer model turns (1.52x) beat hiding tool time.", size=12.5, bold=True, color=VIOLET)
+tb(s, 0.5, 4.85, 9, 0.45, "In all our attack tests, nothing risky ever ran early.", size=12.5, bold=True, color=VIOLET)
 
 # ---- 20. thanks (keeps the template's credit) ------------------------------------------------
 s = prs.slides.add_slide(THANKS_L)

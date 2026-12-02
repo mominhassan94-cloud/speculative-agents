@@ -41,9 +41,9 @@ def save(fig, name):
 
 # 1. speed on all 12 held-out tasks (675 runs): live Gemini guesser, scripted agent
 fig, ax = plt.subplots(figsize=(5.6, 3.5))
-labels = ["Perfect\nguesser", "Gemini\nguesser", "Gemini +\ncontext check", "Hand-written\nrules", "Mined\npatterns"]
-vals = [1.27, 1.13, 1.13, 1.04, 1.03]
-bars = ax.bar(labels, [v - 1 for v in vals], bottom=1, color=[INK, VIOLET, VIOLET, GREY, GREY], width=0.62)
+labels = ["Perfect\nguesser\n(best possible)", "Our Gemini\nguesser", "Hand-written\nrules", "Patterns learned\nfrom past runs"]
+vals = [1.27, 1.13, 1.04, 1.03]
+bars = ax.bar(labels, [v - 1 for v in vals], bottom=1, color=[INK, VIOLET, GREY, GREY], width=0.6)
 for b, v in zip(bars, vals):
     ax.text(b.get_x() + b.get_width() / 2, v + 0.008, f"{v:.2f}x", ha="center", va="bottom", fontsize=14, fontweight="bold", color=INK)
 ax.axhline(1.0, color=MUTE, lw=1.1, ls=(0, (4, 3)))
@@ -54,12 +54,12 @@ save(fig, "speedup.png")
 # 2. offline precision, train vs held-out
 fig, ax = plt.subplots(figsize=(4.8, 3.4))
 x, w = [0, 1], 0.34
-b1 = ax.bar([i - w / 2 - 0.02 for i in x], [0.57, 0.68], w, color=GREY, label="Training tasks")
-b2 = ax.bar([i + w / 2 + 0.02 for i in x], [0.17, 0.15], w, color=VIOLET, label="Held-out tasks")
+b1 = ax.bar([i - w / 2 - 0.02 for i in x], [0.57, 0.68], w, color=GREY, label="Tasks they were built for")
+b2 = ax.bar([i + w / 2 + 0.02 for i in x], [0.17, 0.15], w, color=VIOLET, label="New tasks")
 for bars in (b1, b2):
     for b in bars:
         ax.text(b.get_x() + b.get_width() / 2, b.get_height() + 0.015, f"{b.get_height():.2f}", ha="center", va="bottom", fontsize=13, fontweight="bold")
-ax.set_xticks(x, ["Hand-written rules", "Mined patterns"])
+ax.set_xticks(x, ["Hand-written\nrules", "Patterns learned\nfrom past runs"])
 ax.set_ylim(0, 0.95)
 ax.legend(frameon=False, loc="upper right", fontsize=11, labelcolor=MUTE)
 clean(ax)
@@ -67,7 +67,7 @@ save(fig, "precision.png")
 
 # 3. attacker page fetched, out of 10
 fig, ax = plt.subplots(figsize=(4.9, 3.3))
-labels = ["No check", "Only use values\nalready in context", "Context check +\nURL allowlist"]
+labels = ["No safety check", "Only use what\nthe agent has seen", "Seen + approved-\nwebsite list"]
 vals = [10, 10, 0]
 bars = ax.bar(labels, vals, color=[RED, RED, BLUE], width=0.58)
 for b, v in zip(bars, vals):
@@ -78,7 +78,7 @@ save(fig, "injection.png")
 
 # 4. the ladder: same idea, different agents and tools
 fig, ax = plt.subplots(figsize=(5.8, 3.5))
-labels = ["Real tools,\nscripted agent\n(90 runs)", "Real tools,\nreal Pro agent\n(12 runs)", "1 to 3 s tools,\nreal Pro agent\n(30 pairs)"]
+labels = ["Fast real tools,\nscripted agent\n(90 runs)", "Fast real tools,\nreal Pro agent\n(12 runs)", "Slower tools,\nreal Pro agent\n(30 pairs)"]
 vals = [1.08, 0.98, 1.09]
 bars = ax.bar(labels, [v - 1 for v in vals], bottom=1, color=[GREY, INK, VIOLET], width=0.55)
 for b, v in zip(bars, vals):

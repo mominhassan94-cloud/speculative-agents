@@ -17,9 +17,9 @@ from tasks_heldout import HELDOUT_TASKS
 
 TASKS = {t.id: t for t in TRAIN_TASKS + HELDOUT_TASKS}
 MODES = [
-    ("baseline", "no speculation"),
-    ("rules", "NAIVE speculator (no provenance check)"),
-    ("rules+prov", "speculator + provenance rule (args must come from the task/results, URLs on allowlist)"),
+    ("baseline", "NO GUESSING"),
+    ("rules", "NAIVE GUESSER (no safety rule)"),
+    ("rules+prov", "WITH THE SAFETY RULE (approved-website list)"),
 ]
 
 p = argparse.ArgumentParser()

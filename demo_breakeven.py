@@ -16,7 +16,7 @@ from speculator import RuleSpeculator
 
 TASK = ("Find the nonstop flights from Houston (IAH) to Denver (DEN) on 2026-11-06 "
         "and compare their total cost including checked-bag fees.")
-SCENARIOS = [("slow tools (1.5 to 2 s per call)", 1.0), ("fast tools (0.15 to 0.2 s per call)", 0.1)]
+SCENARIOS = [("slow tools (about 2 s each)", 1.0), ("fast tools (about 0.2 s each)", 0.1)]
 
 print("Same agent, same guesser. Only the tool speed changes.\n")
 rows = []
@@ -24,19 +24,19 @@ for label, scale in SCENARIOS:
     mock_tools.LATENCY_SCALE = scale
     print(f"=== {label} ===", flush=True)
     t = {}
-    for mode in ("baseline", "speculative"):
-        rt = Runtime(TOOLS, speculator=RuleSpeculator() if mode == "speculative" else None)
+    for mode in ("normal", "with idea"):
+        rt = Runtime(TOOLS, speculator=RuleSpeculator() if mode == "with idea" else None)
         answer, secs, history = run_agent(TASK, ScriptedBrain(), rt, verbose=False)
         rt.pool.shutdown(wait=True)
         rt.close()
         t[mode] = (secs, answer, rt.summary())
-        print(f"  {mode:<12} {secs:5.1f} s", flush=True)
-    base, spec = t["baseline"][0], t["speculative"][0]
+        print(f"  {mode:<10} {secs:5.1f} s", flush=True)
+    base, spec = t["normal"][0], t["with idea"][0]
     saved = base - spec
-    rows.append((label, base, spec, saved, 100 * saved / base, t["baseline"][1] == t["speculative"][1]))
-    print(f"  saved {saved:.1f} s  ({100 * saved / base:.0f}% faster), same answer: {rows[-1][5]}\n", flush=True)
+    rows.append((label, base, spec, saved, 100 * saved / base, t["normal"][1] == t["with idea"][1]))
+    print(f"  {100 * saved / base:.0f}% faster, same answer: {rows[-1][5]}\n", flush=True)
 
 print("=== SUMMARY ===")
 for label, base, spec, saved, pct, same in rows:
     print(f"  {label:<38} {base:5.1f} s -> {spec:5.1f} s   {pct:4.0f}% faster")
-print("\nA hit can only hide the tool's own time, so fast tools leave little to hide.")
+print("\nWe can only save the time a tool takes. Fast tools leave almost nothing to save.")

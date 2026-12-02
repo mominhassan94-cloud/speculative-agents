@@ -1,5 +1,8 @@
 # 10-minute run of show
 
+> **The read-aloud script is `SCRIPT_10MIN.md`. It is the source of truth.** The cues below are shortened, and the slides were
+> reworded in plain language to match that script.
+
 Use `Speculative-Agents-10min.pptx` (hidden slides are skipped in slideshow mode but still there for questions; in
 PowerPoint press the slide number then Enter to jump to a hidden one). Target talk time: **8:30**, leaving 1:30 of buffer.
 
@@ -9,11 +12,11 @@ PowerPoint press the slide number then Enter to jump to a hidden one). Target ta
 | 1 | Title | 0:20 | "We guess an agent's next tool call and start it early." | Momin |
 | 2 | Agents wait on tools | 0:40 | "46% of this run is the agent waiting; the next step is often predictable." | Momin |
 | 3 | The idea | 0:45 | "A small model guesses, we run it early if it's read-only and confident, keep it only on an exact match." | Momin |
-| 4 | Where the time goes | 0:45 | "14 s to 9.5 s. A hit saves min(tool time, think time minus guesser delay). Remember that formula." | Momin |
+| 4 | Where the time goes | 0:45 | "14 s to 9.5 s. Rule of thumb: we save the time a tool takes, as long as the agent is still thinking while it runs." | Momin |
 | 6 | Safety rules | 0:25 | "Read-only only, exact match or discard, weak guesses never start. We tried to break all three." | Momin |
 | 8 | Speed | 0:45 | "Perfect guessing 1.27x, Gemini 1.13x on tasks it never saw, rules 1.04x. Agent scripted, guesser real." | Momin |
 | 9 | Generalization | 0:35 | "Rules and mined patterns learned the tasks: 88% exact for Gemini, about 25% for the others." | Momin |
-| 14 | The obvious defense fails | 0:50 | "'Only use values already in context' let a poisoned URL through 10 of 10; a URL allowlist stopped it." | Khizar |
+| 14 | The obvious defense fails | 0:50 | "'Only use what it has seen' let the fake attacker site through 10 of 10; an approved-website list stopped it." | Khizar |
 | 15 | Demo 2 | 0:40 | Run `python demo_injection.py` (about 5 s), point at YES then REFUSED. | Khizar |
 | 16 | Demo 3 | 1:10 | Start `python demo_breakeven.py` as you arrive (about 40 s) and talk while it runs: slow tools 32%, fast tools 6%. | Khizar |
 | 17 | Real agents and real tools | 1:05 | "Same Pro agent: 0.98x on fast real tools, 1.09x on 1 to 3 s tools. The gain tracks tool time." | Khizar |

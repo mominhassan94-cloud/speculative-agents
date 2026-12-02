@@ -1,5 +1,8 @@
 # Speaker guide: every slide, what to say, and why it is there
 
+> Longer background guide for the full 21-slide deck. For the talk itself use `SCRIPT_10MIN.md` (plain words, matches the
+> slides exactly).
+
 The deck (`Speculative-Agents-slides.pdf`, 21 slides) tells one story: **speculation helps when there is tool time to hide;
 we measured exactly where that stops, predicted it, and showed that the safe version needs more than the obvious check.**
 Speaker notes with a full script are inside the .pptx on every slide. Numbers come from `workspace/VERDICTS.md`.
