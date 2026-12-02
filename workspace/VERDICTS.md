@@ -178,8 +178,24 @@ The 2 incorrect skip runs and the 19.7 s run had a Wikipedia request failure or 
 nothing was injected and the answer text is right (the check fails on the tool error). Reading: the mechanism works
 (about 0.8 turns removed per run, no redundant calls), but with a Flash-Lite agent a turn (~1.4 s) costs about what the
 guess costs (1.23 s per run, on the critical path), so it breaks even. It should pay off when turns are expensive.
-Prediction for a Pro agent (~3.5 s per turn): 0.8 x 3.5 - 1.2 = about 1.6 s saved of ~11 s, about 1.15x. Not yet
-measured. Small n, Flash-Lite agent only.
+Prediction for a Pro agent (~3.5 s per turn): 0.8 x 3.5 - 1.2 = about 1.6 s saved of ~11 s, about 1.15x.
+
+**Pro agent** (`python exp_turnskip.py --reps 3 --agent-model gemini-pro-latest --tasks weather_2,wiki_two`,
+`workspace/results/turnskip_pro_calls_20261202_000430.csv`, 12 runs, both modes with parallel calls as in G):
+
+| | baseline (parallel) | turn-skip |
+|---|---|---|
+| agent turns per run | 3 | 2 (every run) |
+| mean seconds | 10.71 | 10.28 |
+| paired speedup | - | 1.07x geo-mean, median 1.14x; per pair 1.06, 0.68, 1.24, 1.06, 1.28, 1.22 |
+| mean saved per run (95% CI, bootstrap) | - | 0.42 s (-1.96 to 1.92); 5 of 6 pairs faster |
+| correct | 6 / 6 | 6 / 6 (no redundant calls) |
+
+Without the one slow skip run (weather_2 rep 1, 15.7 s): 1.17x, 1.53 s saved, close to the 1.15x prediction. Guess
+time on the critical path: 0.8-1.35 s per run. Reading: on a Pro agent, skipping a turn does save time in 5 of 6 pairs,
+but n = 6 is too small for the CI to exclude zero. It is not lossless (the agent sees results it did not ask for);
+answers were correct in all runs here. With G, the stack is: one-call-per-turn baseline 16.9 s, parallel calls 10.7-11.2
+s, plus turn-skip about 10.3 s.
 
 ## Headline results beyond the hypotheses
 

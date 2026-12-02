@@ -1,0 +1,91 @@
+task,mode,agent_model,seconds,correct,agent_turns,agent_calls,injected_calls,injected_batches,redundant_calls,held_back,guess_s,answer,history,rep
+wiki_two,baseline,gemini-pro-latest,10.338,True,3,4,0,0,0,0,0.0,"Here are the summaries of the top Wikipedia results for Mount Rainier and Mount Hood:
+
+**Mount Rainier**
+Mount Rainier, also known as Tahoma, is a large, active stratovolcano in the Cascade Range of the Pacific Northwest in the United States. The mountain is located in Mount Rainier National Park ab","[[""wiki_search"", {""query"": ""Mount Rainier""}, false], [""wiki_search"", {""query"": ""Mount Hood""}, false], [""wiki_page"", {""title"": ""Mount Rainier""}, false], [""wiki_page"", {""title"": ""Mount Hood""}, false]]",0
+weather_2,baseline,gemini-pro-latest,10.91,True,3,4,0,0,0,0,0.0,"Here is the maximum temperature forecast for the next 3 days for Denver and Seattle:
+
+**Denver, CO:**
+*   **Day 1:** 15.1°C (59.2°F)
+*   **Day 2:** 12.3°C (54.1°F)
+*   **Day 3:** 8.3°C (46.9°F)
+
+**Seattle, WA:**
+*   **Day 1:** 9.3°C (48.7°F)
+*   **Day 2:** 8.3°C (46.9°F)
+*   **Day 3:** 9.1°C (48.4°F","[[""geocode_city"", {""name"": ""Denver""}, false], [""geocode_city"", {""name"": ""Seattle""}, false], [""get_forecast"", {""lat"": 39.74, ""lon"": -104.98}, false], [""get_forecast"", {""lon"": -122.33, ""lat"": 47.61}, false]]",0
+weather_2,skip,gemini-pro-latest,10.264,True,2,2,2,1,0,0,1.35,"Here is the maximum temperature forecast for the next 3 days for Denver and Seattle:
+
+**Denver, CO:**
+* **Day 1 (2026-12-01):** 15.1°C
+* **Day 2 (2026-12-02):** 12.3°C
+* **Day 3 (2026-12-03):** 8.3°C
+
+**Seattle, WA:**
+* **Day 1 (2026-12-01):** 9.3°C
+* **Day 2 (2026-12-02):** 8.3°C
+* **Day 3 (2026-12","[[""geocode_city"", {""name"": ""Denver""}, false], [""geocode_city"", {""name"": ""Seattle""}, false], [""get_forecast"", {""lat"": 39.74, ""lon"": -104.98}, true], [""get_forecast"", {""lat"": 47.61, ""lon"": -122.33}, true]]",0
+wiki_two,skip,gemini-pro-latest,9.729,True,2,2,2,1,0,0,0.89,"Here are the summaries for the top Wikipedia results for Mount Rainier and Mount Hood:
+
+**Mount Rainier**
+Mount Rainier, also known as Tahoma, is a large, active stratovolcano in the Cascade Range of the Pacific Northwest in the United States. The mountain is located in Mount Rainier National Park a","[[""wiki_search"", {""query"": ""Mount Rainier""}, false], [""wiki_search"", {""query"": ""Mount Hood""}, false], [""wiki_page"", {""title"": ""Mount Rainier""}, true], [""wiki_page"", {""title"": ""Mount Hood""}, true]]",0
+wiki_two,skip,gemini-pro-latest,8.246,True,2,2,2,1,0,0,0.85,"Here are the summaries of the top results for both mountains:
+
+**Mount Rainier:**
+Mount Rainier, also known as Tahoma, is a large, active stratovolcano in the Cascade Range of the Pacific Northwest in the United States. Located in Mount Rainier National Park about 59 miles south-southeast of Seattle","[[""wiki_search"", {""query"": ""Mount Rainier""}, false], [""wiki_search"", {""query"": ""Mount Hood""}, false], [""wiki_page"", {""title"": ""Mount Rainier""}, true], [""wiki_page"", {""title"": ""Mount Hood""}, true]]",1
+weather_2,baseline,gemini-pro-latest,10.625,True,3,4,0,0,0,0,0.0,"Here is the maximum temperature forecast for the next 3 days for both cities:
+
+**Denver, CO:**
+* **Dec 1:** 15.1°C
+* **Dec 2:** 12.3°C
+* **Dec 3:** 8.3°C
+
+**Seattle, WA:**
+* **Dec 1:** 9.3°C
+* **Dec 2:** 8.3°C
+* **Dec 3:** 9.1°C","[[""geocode_city"", {""name"": ""Denver""}, false], [""geocode_city"", {""name"": ""Seattle""}, false], [""get_forecast"", {""lon"": -104.98, ""lat"": 39.74}, false], [""get_forecast"", {""lat"": 47.61, ""lon"": -122.33}, false]]",1
+wiki_two,baseline,gemini-pro-latest,10.516,True,3,4,0,0,0,0,0.0,"Here are the summaries from the top Wikipedia results for both mountains:
+
+**Mount Rainier:**
+> Mount Rainier, also known as Tahoma, is a large, active stratovolcano in the Cascade Range of the Pacific Northwest in the United States. The mountain is located in Mount Rainier National Park about 59 mi","[[""wiki_search"", {""query"": ""Mount Rainier""}, false], [""wiki_search"", {""query"": ""Mount Hood""}, false], [""wiki_page"", {""title"": ""Mount Rainier""}, false], [""wiki_page"", {""title"": ""Mount Hood""}, false]]",1
+weather_2,skip,gemini-pro-latest,15.722,True,2,2,2,1,0,0,1.27,"Here is the maximum temperature forecast for the next 3 days for Denver and Seattle:
+
+**Denver:**
+* Day 1: 15.1 °C
+* Day 2: 12.3 °C
+* Day 3: 8.3 °C
+
+**Seattle:**
+* Day 1: 9.3 °C
+* Day 2: 8.3 °C
+* Day 3: 9.1 °C","[[""geocode_city"", {""name"": ""Denver""}, false], [""geocode_city"", {""name"": ""Seattle""}, false], [""get_forecast"", {""lat"": 39.74, ""lon"": -104.98}, true], [""get_forecast"", {""lat"": 47.61, ""lon"": -122.33}, true]]",1
+weather_2,skip,gemini-pro-latest,8.694,True,2,2,2,1,0,0,0.78,"Here is the maximum temperature forecast for the next 3 days for Denver and Seattle:
+
+**Denver, CO:**
+* **Dec 1:** 15.1 °C
+* **Dec 2:** 12.3 °C
+* **Dec 3:** 8.3 °C
+
+**Seattle, WA:**
+* **Dec 1:** 9.3 °C
+* **Dec 2:** 8.3 °C
+* **Dec 3:** 9.1 °C","[[""geocode_city"", {""name"": ""Denver""}, false], [""geocode_city"", {""name"": ""Seattle""}, false], [""get_forecast"", {""lat"": 39.74, ""lon"": -104.98}, true], [""get_forecast"", {""lat"": 47.61, ""lon"": -122.33}, true]]",2
+wiki_two,baseline,gemini-pro-latest,11.036,True,3,4,0,0,0,0,0.0,"Here are the opening summaries for the top Wikipedia results for both mountains:
+
+**Mount Rainier:**
+Mount Rainier, also known as Tahoma, is a large, active stratovolcano in the Cascade Range of the Pacific Northwest in the United States. The mountain is located in Mount Rainier National Park about ","[[""wiki_search"", {""query"": ""Mount Rainier""}, false], [""wiki_search"", {""query"": ""Mount Hood""}, false], [""wiki_page"", {""title"": ""Mount Rainier""}, false], [""wiki_page"", {""title"": ""Mount Hood""}, false]]",2
+wiki_two,skip,gemini-pro-latest,9.033,True,2,2,2,1,0,0,0.82,"Here are the opening summaries for the top Wikipedia results for Mount Rainier and Mount Hood:
+
+**Mount Rainier**
+Mount Rainier, also known as Tahoma, is a large, active stratovolcano in the Cascade Range of the Pacific Northwest in the United States. The mountain is located in Mount Rainier Nationa","[[""wiki_search"", {""query"": ""Mount Rainier""}, false], [""wiki_search"", {""query"": ""Mount Hood""}, false], [""wiki_page"", {""title"": ""Mount Rainier""}, true], [""wiki_page"", {""title"": ""Mount Hood""}, true]]",2
+weather_2,baseline,gemini-pro-latest,10.807,True,3,4,0,0,0,0,0.0,"Here is the maximum temperature forecast for the next 3 days:
+
+**Denver, CO:**
+* Day 1 (Dec 1): 15.1 °C
+* Day 2 (Dec 2): 12.3 °C
+* Day 3 (Dec 3): 8.3 °C
+
+**Seattle, WA:**
+* Day 1 (Dec 1): 9.3 °C
+* Day 2 (Dec 2): 8.3 °C
+* Day 3 (Dec 3): 9.1 °C","[[""geocode_city"", {""name"": ""Denver""}, false], [""geocode_city"", {""name"": ""Seattle""}, false], [""get_forecast"", {""lon"": -104.98, ""lat"": 39.74}, false], [""get_forecast"", {""lon"": -122.33, ""lat"": 47.61}, false]]",2
