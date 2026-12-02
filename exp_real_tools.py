@@ -5,7 +5,8 @@ Agent: 'scripted' follows a fixed plan after a simulated think delay; 'gemini' i
 by default so the Pro daily quota is not used) that chooses its own calls.
 
     python exp_real_tools.py --reps 5 --agent scripted --think 1.5
-    python exp_real_tools.py --reps 3 --agent gemini
+    python exp_real_tools.py --reps 3 --agent gemini                        # Flash-Lite agent
+    python exp_real_tools.py --reps 3 --agent gemini --agent-model gemini-pro-latest
 """
 import argparse
 import csv
@@ -108,7 +109,7 @@ TASKS = [
 ]
 
 
-def run_one(task, mode, agent_kind, think_s, seed):
+def run_one(task, mode, agent_kind, think_s, seed, agent_model=None):
     real_tools.CALL_LOG.clear()
     spec = None
     if mode == "oracle":
@@ -117,7 +118,7 @@ def run_one(task, mode, agent_kind, think_s, seed):
         from speculator import LLMSpeculator
         spec = LLMSpeculator(REAL_TOOLS)
     rt = Runtime(REAL_TOOLS, speculator=spec)
-    agent = PlanBrain(task.plan, think_s) if agent_kind == "scripted" else GeminiBrain(REAL_TOOLS)
+    agent = PlanBrain(task.plan, think_s) if agent_kind == "scripted" else GeminiBrain(REAL_TOOLS, model=agent_model)
     answer, secs, history = run_agent(task.prompt, agent, rt, verbose=False)
     rt.pool.shutdown(wait=True)
     rt.close()
@@ -126,7 +127,7 @@ def run_one(task, mode, agent_kind, think_s, seed):
     ok = bool(answer) and all(t.lower() in answer.lower() for t in task.tokens) and not any(
         "error" in h["result"] for h in history)
     lat = [x[1] for x in real_tools.CALL_LOG]
-    return {"task": task.id, "mode": mode, "agent": agent_kind, "seed": seed,
+    return {"task": task.id, "mode": mode, "agent": agent_kind, "agent_model": agent_model or "scripted", "seed": seed,
             "seconds": round(secs - backoff, 3), "correct": ok, "calls": len(history),
             "launched": s["speculative_calls"], "hits": s["hits"], "wasted": s["wasted"],
             "wasted_tool_s": s["wasted_tool_s"], "est_saved_s": s["est_seconds_saved"], "too_late": s["too_late"],
@@ -139,10 +140,16 @@ def main():
     ap.add_argument("--reps", type=int, default=5)
     ap.add_argument("--agent", choices=["scripted", "gemini"], default="scripted")
     ap.add_argument("--think", type=float, default=1.5, help="scripted agent think time per step (s)")
+    ap.add_argument("--agent-model", default=None,
+                    help="Gemini model for the agent (default: the guesser's Flash-Lite, to stay off the Pro daily cap; "
+                         "pass gemini-pro-latest for a Pro agent)")
     ap.add_argument("--tasks", default=None, help="comma-separated task ids")
     a = ap.parse_args()
-    if a.agent == "gemini":   # keep the agent off the Pro daily quota
-        os.environ.setdefault("GEMINI_MODEL", os.environ.get("GEMINI_SPEC_MODEL", "gemini-3.1-flash-lite"))
+    agent_model = None
+    if a.agent == "gemini":   # explicit model: .env sets GEMINI_MODEL to Pro, so an env default would not apply
+        from llm_client import spec_model
+        agent_model = a.agent_model or spec_model()
+        print(f"agent model: {agent_model}  guesser model: {spec_model()}")
     modes = ["baseline", "oracle", "llm"] if a.agent == "scripted" else ["baseline", "llm"]
     tasks = [t for t in TASKS if not a.tasks or t.id in a.tasks.split(",")]
     rows, events_out = [], []
@@ -150,7 +157,7 @@ def main():
         order = [(t, m) for t in tasks for m in modes]
         random.Random(rep).shuffle(order)       # shuffle so network drift does not favour one mode
         for t, m in order:
-            row, ev = run_one(t, m, a.agent, a.think, rep)
+            row, ev = run_one(t, m, a.agent, a.think, rep, agent_model)
             row["rep"] = rep
             rows.append(row)
             events_out.append({"task": t.id, "mode": m, "rep": rep, "events": ev})
