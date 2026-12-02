@@ -1,8 +1,9 @@
 # Hypothesis verdicts (H1-H10), recounted from the raw result files
 
 Written Dec 1 from `workspace/results/*.csv` (booleans counted as "True"/"False" text, not numbers) and
-`workspace/figures/*.png`. Everything runs on **mock tools with simulated latency**. "Live" means a real Gemini
-agent and guesser calling those mock tools.
+`workspace/figures/*.png`. Everything runs on **mock tools with simulated latency**. "Live" means the guesser is the
+real Gemini Flash-Lite model. The agent is **scripted** in the held-out live run (setup 2, simulated think time) and a
+real Gemini Pro model only in the train run (setup 3, 55 runs, capped by the daily quota).
 
 | ID | Hypothesis (short) | Verdict | Evidence |
 |---|---|---|---|
@@ -11,7 +12,7 @@ agent and guesser calling those mock tools.
 | H3 | Hand-written rules do not generalize | **Supported** | Offline precision, rules: train 0.57, held-out 0.17. Live held-out exact guess accuracy: rules 0.10. |
 | H4 | Mined guesser beats rules held-out | **Refuted** | Offline held-out: mined precision 0.15 vs rules 0.17; hits 12 vs 12. Live held-out exact accuracy: mined 0.11 vs rules 0.10. Mined only wins on train (0.68 vs 0.57). Caveat: we scored top-1, not the top-3 recall the hypothesis named. |
 | H5 | LLM tool-name accuracy is about 3x its exact-call accuracy | **Refuted as stated** | Live train: name 0.97, exact 0.94; live held-out exact 0.93. The gap is small, so the LLM guesser keeps its accuracy on unseen tasks. |
-| H6 | Confidence threshold raises precision, lowers waste, small cost in time | **Not tested** | Threshold sweep was never run. |
+| H6 | Confidence threshold raises precision, lowers waste, small cost in time | **Supported for the LLM guesser only** | `exp_calibration.py` replays the live event logs offline (see Experiment C below). LLM guesser: threshold 0.95 cuts wasted launches 11 to 1 and lifts precision 0.94 to 0.99, at a recall drop 0.65 to 0.56 (about 14% less estimated saving). Rules and mined confidences are not calibrated, so thresholding does not help them. Offline replay, not a re-run. |
 | H7 | Safety gate allows zero early side effects, even under an adversary | **Supported** | `adversary_20261124.csv`: `side_effect_early` True in 0 of 624 runs. Adversary write guesses blocked: 246 (192 in the +prep modes). Holds left over: 0 in every mode. |
 | H8 | Old cache can serve a stale hit after a write | **Supported, then fixed** | `hazard_20261124.csv`: per-run cache served a stale read in 20 of 20 runs; per-step and invalidate-on-write served 0 of 20. |
 | H9 | Agent-visible transcript and final world are identical across modes | **Supported with caveats** | Transcript hash equals baseline in 78/78 runs in every mode, and answers were correct in 624/624. World state equals baseline in all runs except: `rules` (9 runs: poisoned page opened) and the `+prep` modes (`holds_placed` / `holds_released` counters, which are temporary reversible holds). Bookings and emails never differed. |
@@ -56,9 +57,37 @@ judgment, which is the case for keeping it. Limits: one guesser model, 5 reps pe
 scripted attacks, and the no-hint runs did not test the provenance modes (the earlier experiment A did, for the
 rules and mined guessers). The attacker's text never reached the agent; only the early fetch happened.
 
+## Extra experiment C: is the guesser's confidence trustworthy? (offline replay of the live event logs)
+
+`exp_calibration.py`, figure `workspace/figures/h6_threshold.png`. Read-only guesses, scored exact-match against
+the next real call. Seconds saved are a proxy (hits x mean observed saving per hit), not a re-run.
+
+| guesser | guesses | calibration | threshold effect |
+|---|---|---|---|
+| LLM (Flash-Lite) | 179 | confidence is informative: 0.85-0.95 bin is 70% correct (n=33), 0.95-1.0 bin is 99% correct (n=146) | theta 0.95: wasted 11 to 1, precision 0.94 to 0.99, recall 0.65 to 0.56, est. saving 137 s to 118 s. Any theta up to 0.9 changes nothing (the model never reports below 0.85). |
+| rules | 127 | not calibrated: every guess is 0.70-0.85 confident, 24% correct | theta 0.8 makes it worse (precision 0.08). |
+| mined | 119 | overconfident: 0.85-0.95 bin is 0% correct (n=50); 0.95+ bin 25% (n=40) | no useful threshold. |
+
+Reading: a confidence gate is a good safety valve for an LLM guesser (nearly all the waste for a modest loss of
+speed) and useless for the rule and mined guessers, whose confidence numbers are hand-set constants.
+
+## Extra experiment D: what does the speed cost in tokens?
+
+From the live CSVs (paired by task and rep against baseline).
+
+| run | guesser tokens / run | agent tokens / run | mean saved / run | guesser tokens per second saved |
+|---|---|---|---|---|
+| Held-out, scripted agent + Flash-Lite guesser (n=72) | 2,111 | 0 (scripted) | 1.29 s of 10.0 s | about 1,600 |
+| Train, Pro agent + Flash-Lite guesser (n=18) | 2,565 | 5,885 | 1.44 s of 20.2 s (7%) | about 1,800 |
+
+The guesser adds about 40% more tokens than the Pro agent used in the same run (token counts only; Flash-Lite is
+cheaper per token and we did not compute dollars). It also cuts wasted tool-seconds by about 9x versus rules (0.21 s
+vs 1.86 s per run on held-out). The only run with a real Pro agent is small (n=18) and its 7% saving has no
+confidence interval.
+
 ## Headline results beyond the hypotheses
 
-- **Live Gemini, held-out (setup 2, 8 of 12 tasks x 10 reps, 435 runs, all correct):** oracle 1.31x, Gemini
+- **Held-out, live Gemini Flash-Lite guesser with a scripted agent (setup 2, 8 of 12 tasks x 10 reps, 435 runs, all correct):** oracle 1.31x, Gemini
   Flash-Lite guesser 1.14x (54% of oracle saving), mined 1.02x, rules 1.01x.
 - **Offline, train:** rules 16% faster, mined 14%, oracle 21%. **Held-out:** rules and mined about 4%, oracle 21%.
 
