@@ -76,7 +76,7 @@ def run_agent(task, brain, runtime, max_steps=12, verbose=True):
         if "final" in action:
             break
         calls = action["calls"] if "calls" in action else [action]
-        results = runtime.call_many(calls) if len(calls) > 1 else [runtime.call(action["tool"], action["args"])]
+        results = runtime.call_many(calls) if len(calls) > 1 else [runtime.call(calls[0]["tool"], calls[0]["args"])]
         for c, result in zip(calls, results):
             history.append({"tool": c["tool"], "args": c["args"], "result": result})
             if verbose:
