@@ -60,7 +60,7 @@ class SkipBrain(GeminiBrain):
         super().__init__(tools, model=model, parallel=True)
         assert style in ("calls", "note"), style
         self.style = style   # "calls": injected as the agent's own calls; "note": a text note with the results
-        self.inject = None   # (calls, results) to show with the next tool-result turn
+        self.inject = None   # (guessed calls, their results, the real batch as (tool, result)) for the next turn
 
     def next_action(self, task, history):
         if self.inject and history:
