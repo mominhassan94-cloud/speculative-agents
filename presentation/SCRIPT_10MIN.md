@@ -1,13 +1,14 @@
 # 10-minute script (read it line by line)
 
-Slides shown: 1, 2, 3, 4, 6, 8, 9, 14, 15, 16, 17, 19, 20. About 8:30 at a calm pace.
+You will see 13 slides in a row. Headings below say "N of 13" (the order on screen) and, in brackets, the number in the full
+21-slide deck (the 8 hidden slides are 5, 7, 10, 11, 12, 13, 18, 21, so the full-deck numbers have gaps). About 8:30 at a calm pace.
 Each line is one breath. **KEY POINTS** are your cue if you lose your place. **DO** is something to click or run.
 
 ---
 
-## MOMIN
+## MOMIN (1 to 7 of 13)
 
-### Slide 1: Title (0:20)
+### 1 of 13: Title (full deck #1) (0:20)
 SAY:
 Hi, we're Team The Mockingducks: Momin and Khizar.
 Our project is about making AI agents faster.
@@ -17,7 +18,7 @@ KEY POINTS
 - Names and course
 - One-line idea
 
-### Slide 2: Agents wait on tools (0:40)
+### 2 of 13: Agents wait on tools (full deck #2) (0:40)
 SAY:
 An AI agent works in a loop. It thinks, calls a tool, waits for the result, and thinks again.
 Here's one task from our demo: comparing flight prices.
@@ -31,7 +32,7 @@ KEY POINTS
 - Next step is often predictable
 - The delays here are simulated
 
-### Slide 3: The idea (0:45)
+### 3 of 13: The idea (full deck #3) (0:45)
 SAY:
 Here's the idea. After every tool result, a small fast model guesses the agent's next call.
 If that call is read-only and the guesser is confident, we start it right away in the background.
@@ -45,7 +46,7 @@ KEY POINTS
 - Exact match: instant result; otherwise discard
 - Zero change to what the agent sees
 
-### Slide 4: Where the time goes (0:45)
+### 4 of 13: Where the time goes (full deck #4) (0:45)
 SAY:
 Same task, two timelines. Top: the normal agent, 14 seconds. Bottom: with speculation, 9.5.
 The purple bars are the fare lookups already running while the agent is still thinking.
@@ -59,7 +60,7 @@ KEY POINTS
 - First call can't be guessed
 - Saving = min(tool time, think time minus guesser delay)
 
-### Slide 6: Safety rules (0:25)
+### 5 of 13: Safety rules (full deck #6) (0:25)
 SAY:
 Faster only counts if it's safe. We set three rules.
 Only read-only tools run early. A booking or an email never does.
@@ -71,7 +72,7 @@ KEY POINTS
 - Exact match or discard
 - Weak guesses never start
 
-### Slide 8: Speed (0:45)
+### 6 of 13: Speed (full deck #8) (0:45)
 SAY:
 How much does it help? We built 26 tasks and held 12 of them back, so no guesser ever saw them.
 On those 12 tasks, 675 runs, every answer correct:
@@ -85,7 +86,7 @@ KEY POINTS
 - Perfect 1.27x, Gemini 1.13x, rules 1.04x
 - Agent scripted, guesser real
 
-### Slide 9: Rules and mined patterns don't transfer (0:35)
+### 7 of 13: Rules and mined patterns don't transfer (full deck #9) (0:35)
 SAY:
 Why do the rules fail? They learned the tasks, not the behavior.
 Their precision drops from 57 percent on training tasks to 17 percent on new ones.
@@ -102,9 +103,9 @@ KEY POINTS
 
 ---
 
-## KHIZAR
+## KHIZAR (8 to 11 of 13)
 
-### Slide 14: The obvious defense fails (0:50)
+### 8 of 13: The obvious defense fails (full deck #14) (0:50)
 SAY:
 Here's our most interesting safety result.
 We planted an attacker page at the top of the search results.
@@ -120,7 +121,7 @@ KEY POINTS
 - URL allowlist: 0 of 10
 - Gemini fooled 5 of 10 without a trusted-site hint
 
-### Slide 15: Demo 2 (0:40)
+### 9 of 13: Demo 2 (full deck #15) (0:40)
 DO: run `python3 demo_injection.py` (about 5 seconds)
 SAY:
 Let me show that live. Same poisoned search, three modes.
@@ -134,7 +135,7 @@ KEY POINTS
 - With rule: REFUSED
 - Answer correct either way
 
-### Slide 16: Demo 3 (1:10)
+### 10 of 13: Demo 3 (full deck #16) (1:10)
 DO: run `python3 demo_breakeven.py` (about 40 seconds) and talk while it prints
 SAY:
 Now the question you're probably asking: does it help on real tools?
@@ -148,7 +149,7 @@ KEY POINTS
 - Fast tools: 6% faster
 - Same agent, same guesser, only tool speed differs
 
-### Slide 17: Real agents and real tools (1:05)
+### 11 of 13: Real agents and real tools (full deck #17) (1:05)
 SAY:
 And that's what we saw with a real agent.
 A real Gemini Pro agent on real Open-Meteo and Wikipedia tools: 0.98 times. No gain.
@@ -169,7 +170,7 @@ KEY POINTS
 
 ## BOTH
 
-### Slide 19: What to remember (0:30)
+### 12 of 13: What to remember (full deck #19) (0:30)
 SAY (Momin):
 Three things to remember.
 One: speculation helps when there is tool time to hide, and we measured exactly where that stops.
@@ -184,7 +185,7 @@ KEY POINTS
 - The guesser is what matters
 - Obvious safety check isn't enough; use an allowlist
 
-### Slide 20: Thank you
+### 13 of 13: Thank you (full deck #20)
 Leave it up for questions.
 
 ---
@@ -213,4 +214,4 @@ the 1 to 3 seconds we simulated.
 **Is 12 runs enough?** No, and we say so. It can't detect a 2% effect. The 1.09x result has 30 pairs and its interval excludes zero.
 
 ## If you lose your place
-Say the formula (slide 4): "a hit can only hide as much as the tool's time, or the agent's thinking time." Then move on.
+Say the formula (4 of 13): "a hit can only hide as much as the tool's time, or the agent's thinking time." Then move on.
