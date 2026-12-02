@@ -1,5 +1,7 @@
 # 10-minute run of show
 
+> **Newer version: `SCRIPT_STORY.md`** (12 slides, the build journey). This plan is the older 13-slide option.
+
 > **The read-aloud script is `SCRIPT_10MIN.md`. It is the source of truth.** The cues below are shortened, and the slides were
 > reworded in plain language to match that script.
 

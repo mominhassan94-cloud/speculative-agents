@@ -90,6 +90,20 @@ ax.set_ylim(0.955, 1.13)
 clean(ax)
 save(fig, "ladder.png")
 
+# 8. the guesser journey: rules, then patterns learned from past runs, then a small Gemini model
+fig, ax = plt.subplots(figsize=(5.4, 3.4))
+labels = ["Hand-written\nrules", "Patterns learned\nfrom past runs", "Small Gemini\nmodel"]
+vals = [1.04, 1.03, 1.13]
+bars = ax.bar(labels, [v - 1 for v in vals], bottom=1, color=[GREY, GREY, VIOLET], width=0.55)
+for b, v in zip(bars, vals):
+    ax.text(b.get_x() + b.get_width() / 2, v + 0.006, f"{v:.2f}x", ha="center", va="bottom", fontsize=15, fontweight="bold")
+ax.axhline(1.27, color=INK, lw=1.2, ls=(0, (4, 3)))
+ax.text(2.45, 1.275, "best possible: 1.27x", ha="right", va="bottom", fontsize=11, color=INK)
+ax.axhline(1.0, color=MUTE, lw=1.0, ls=(0, (4, 3)))
+ax.set_ylim(0.997, 1.32)
+clean(ax)
+save(fig, "guessers.png")
+
 # figures redrawn from the committed data
 sys.path.insert(0, os.path.join(HERE, ".."))
 os.chdir(os.path.join(HERE, ".."))

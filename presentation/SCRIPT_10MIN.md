@@ -1,5 +1,7 @@
 # 10-minute script (read it line by line)
 
+> **Newer version: `SCRIPT_STORY.md`** (12 slides, follows how we built it, fewer details). This 13-slide script is the older option.
+
 You will see 13 slides in a row. Headings say "N of 13" (the order on screen) and, in brackets, the number in the full 21-slide
 deck (the 8 hidden slides are 5, 7, 10, 11, 12, 13, 18, 21). The slides and this script were rewritten together in plain words:
 **what is on the slide is what you say.** About 8:30 at a calm pace.
