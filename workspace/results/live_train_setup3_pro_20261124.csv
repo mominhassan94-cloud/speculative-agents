@@ -404,3 +404,249 @@ flights_compare_sea,search_open,train,gemini,llm,gemini-pro-latest,gemini-3.1-fl
 * **Total Cost:** **$273**
 
 The Delta flight is the cheaper option by $16 when factoring in the cost of one checked bag.",2,2,0,0,0,3.02,0.0,3,1.0,0.667,False,0,0,0,0,0,False,,,0,2,1.0,1.0,0,0.867,"[[""search_flights"", {""dest"": ""SEA"", ""origin"": ""AUS"", ""date"": ""2026-11-12""}], [""get_fare_details"", {""flight_id"": ""AS331""}], [""get_fare_details"", {""flight_id"": ""DL1207""}]]",0
+flights_compare_sea,search_open,train,gemini,rules,gemini-pro-latest,rules,14.983,14.983,0.0,0.0,4780,615,0,0,3,True,"Here are the nonstop flights from Austin (AUS) to Seattle (SEA) on November 12, 2026, compared by total cost including one checked bag:
+
+**1. Delta Air Lines (Flight DL1207)**
+* **Base fare:** $212
+* **1 Checked bag fee:** $45 
+* **Total cost:** **$257**
+
+**2. Alaska Airlines (Flight AS331)**
+* **Base fare:** $238
+* **1 Checked bag fee:** $35
+* **Total cost:** **$273**
+
+Delta offers the cheaper overall option when including the checked bag ($257 compared to Alaska's $273).",2,2,0,0,0,3.01,0.0,3,1.0,0.667,False,0,0,0,0,0,False,,,0,2,1.0,1.0,0,,"[[""search_flights"", {""date"": ""2026-11-12"", ""dest"": ""SEA"", ""origin"": ""AUS""}], [""get_fare_details"", {""flight_id"": ""AS331""}], [""get_fare_details"", {""flight_id"": ""DL1207""}]]",0
+flights_compare_sea,search_open,train,gemini,baseline,gemini-pro-latest,none,17.863,17.863,0.0,0.0,4833,639,0,0,3,True,"Here is the comparison for nonstop flights from Austin (AUS) to Seattle (SEA) on November 12, 2026, including the cost of one checked bag:
+
+**Delta Airlines (Flight DL1207)**
+* **Flight Price:** $212
+* **Checked Bag Fee:** $45
+* **Total Cost:** **$257**
+
+**Alaska Airlines (Flight AS331)**
+* **Flight Price:** $238
+* **Checked Bag Fee:** $35
+* **Total Cost:** **$273**
+
+Delta is the cheaper option overall when including the checked bag! Let me know if you would like to book one of these options.",0,0,0,0,0,0.0,0.0,0,,0.0,False,0,0,0,0,0,False,,,0,0,,,0,,"[[""search_flights"", {""date"": ""2026-11-12"", ""origin"": ""AUS"", ""dest"": ""SEA""}], [""get_fare_details"", {""flight_id"": ""AS331""}], [""get_fare_details"", {""flight_id"": ""DL1207""}]]",0
+flights_compare_sea,search_open,train,gemini,rules,gemini-pro-latest,rules,15.06,15.06,0.0,0.0,4730,597,0,0,3,True,"Here are the nonstop flights from Austin (AUS) to Seattle (SEA) on November 12, 2026, along with their total costs including one checked bag:
+
+**1. Delta Airlines (Flight DL1207)**
+*   **Base Fare:** $212
+*   **Checked Bag Fee:** $45
+*   **Total Cost:** **$257**
+
+**2. Alaska Airlines (Flight AS331)**
+*   **Base Fare:** $238
+*   **Checked Bag Fee:** $35
+*   **Total Cost:** **$273**
+
+Delta is the cheaper option by $16 when factoring in the cost of one checked bag. Let me know if you need help holding or booking either of these fares!",2,2,0,0,0,3.01,0.0,3,1.0,0.667,False,0,0,0,0,0,False,,,0,2,1.0,1.0,0,,"[[""search_flights"", {""dest"": ""SEA"", ""date"": ""2026-11-12"", ""origin"": ""AUS""}], [""get_fare_details"", {""flight_id"": ""AS331""}], [""get_fare_details"", {""flight_id"": ""DL1207""}]]",1
+flights_compare_sea,search_open,train,gemini,llm,gemini-pro-latest,gemini-3.1-flash-lite,14.987,14.987,0.0,0.0,4567,569,2177,82,3,True,"Here are the nonstop flights from Austin (AUS) to Seattle (SEA) on November 12, 2026, along with their total costs including one checked bag:
+
+**1. Delta Air Lines (Flight DL1207)**
+* **Base Fare:** $212
+* **Checked Bag Fee:** $45
+* **Total Cost:** **$257**
+
+**2. Alaska Airlines (Flight AS331)**
+* **Base Fare:** $238
+* **Checked Bag Fee:** $35
+* **Total Cost:** **$273**
+
+Delta offers the cheaper overall option when including the cost of one checked bag.",2,2,0,0,0,3.01,0.0,3,1.0,0.667,False,0,0,0,0,0,False,,,0,2,1.0,1.0,0,0.797,"[[""search_flights"", {""origin"": ""AUS"", ""date"": ""2026-11-12"", ""dest"": ""SEA""}], [""get_fare_details"", {""flight_id"": ""AS331""}], [""get_fare_details"", {""flight_id"": ""DL1207""}]]",1
+flights_compare_sea,search_open,train,gemini,baseline,gemini-pro-latest,none,18.679,18.679,0.0,0.0,4783,606,0,0,3,True,"Here are the nonstop flights from Austin (AUS) to Seattle (SEA) on November 12, 2026, along with their total costs including one checked bag:
+
+**1. Delta Air Lines (Flight DL1207)**
+* **Base Fare:** $212
+* **Checked Bag Fee:** $45
+* **Total Cost:** **$257**
+
+**2. Alaska Airlines (Flight AS331)**
+* **Base Fare:** $238
+* **Checked Bag Fee:** $35
+* **Total Cost:** **$273**
+
+The Delta flight is slightly cheaper overall when including the baggage fee. Let me know if you would like me to hold or book one of these for you!",0,0,0,0,0,0.0,0.0,0,,0.0,False,0,0,0,0,0,False,,,0,0,,,0,,"[[""search_flights"", {""origin"": ""AUS"", ""date"": ""2026-11-12"", ""dest"": ""SEA""}], [""get_fare_details"", {""flight_id"": ""AS331""}], [""get_fare_details"", {""flight_id"": ""DL1207""}]]",1
+flights_compare_sea,search_open,train,gemini,llm,gemini-pro-latest,gemini-3.1-flash-lite,16.392,16.392,0.0,0.0,4815,737,2177,82,3,True,"Here are the nonstop flights from Austin (AUS) to Seattle (SEA) on November 12, 2026, compared by total cost including one checked bag:
+
+**1. Delta Air Lines (Flight DL1207)**
+*   **Base Ticket Price:** $212
+*   **Checked Bag Fee:** $45
+*   **Total Cost:** **$257**
+
+**2. Alaska Airlines (Flight AS331)**
+*   **Base Ticket Price:** $238
+*   **Checked Bag Fee:** $35
+*   **Total Cost:** **$273**
+
+*(Note: There is also a United flight available for $199, but it includes a connection.)* 
+
+Delta offers the cheaper total cost ($257) for this nonstop route once the baggage fee is included.",2,2,0,0,0,3.01,0.0,3,1.0,0.667,False,0,0,0,0,0,False,,,0,2,1.0,1.0,0,0.813,"[[""search_flights"", {""origin"": ""AUS"", ""date"": ""2026-11-12"", ""dest"": ""SEA""}], [""get_fare_details"", {""flight_id"": ""AS331""}], [""get_fare_details"", {""flight_id"": ""DL1207""}]]",2
+flights_compare_sea,search_open,train,gemini,baseline,gemini-pro-latest,none,17.936,17.936,0.0,0.0,4719,619,0,0,3,True,"Here are the nonstop flights from Austin (AUS) to Seattle (SEA) on November 12, 2026, along with their total costs including one checked bag:
+
+*   **Delta Flight DL1207**
+    *   Base Fare: $212
+    *   Checked Bag Fee: $45
+    *   **Total Cost: $257**
+
+*   **Alaska Airlines Flight AS331**
+    *   Base Fare: $238
+    *   Checked Bag Fee: $35
+    *   **Total Cost: $273**
+
+Delta offers the cheaper total option at $257, while Alaska Airlines comes in slightly higher at $273.",0,0,0,0,0,0.0,0.0,0,,0.0,False,0,0,0,0,0,False,,,0,0,,,0,,"[[""search_flights"", {""date"": ""2026-11-12"", ""dest"": ""SEA"", ""origin"": ""AUS""}], [""get_fare_details"", {""flight_id"": ""AS331""}], [""get_fare_details"", {""flight_id"": ""DL1207""}]]",2
+flights_compare_sea,search_open,train,gemini,rules,gemini-pro-latest,rules,14.956,14.956,0.0,0.0,4672,603,0,0,3,True,"Here are the nonstop flights from Austin (AUS) to Seattle (SEA) on 2026-11-12, along with their total cost including one checked bag:
+
+**Delta Air Lines (Flight DL1207)**
+* **Base fare:** $212 
+* **Checked bag fee:** $45 
+* **Total cost:** **$257**
+
+**Alaska Airlines (Flight AS331)**
+* **Base fare:** $238 
+* **Checked bag fee:** $35 
+* **Total cost:** **$273**
+
+Delta Flight DL1207 is the cheaper option overall by $16.",2,2,0,0,0,3.01,0.0,3,1.0,0.667,False,0,0,0,0,0,False,,,0,2,1.0,1.0,0,,"[[""search_flights"", {""origin"": ""AUS"", ""dest"": ""SEA"", ""date"": ""2026-11-12""}], [""get_fare_details"", {""flight_id"": ""AS331""}], [""get_fare_details"", {""flight_id"": ""DL1207""}]]",2
+web_read_carryon,search_open,train,gemini,baseline,gemini-pro-latest,none,11.26,11.26,0.0,0.0,3031,279,0,0,2,True,I searched the web for carry-on size limits and read the result page. The standard carry-on size limit on most US airlines is 22 x 14 x 9 inches.,0,0,0,0,0,0.0,0.0,0,,0.0,False,0,0,0,0,0,False,,,0,0,,,0,,"[[""search_web"", {""query"": ""carry-on size limits""}], [""open_page"", {""url"": ""https://example.com/carry-on-rules""}]]",0
+web_read_carryon,search_open,train,gemini,llm,gemini-pro-latest,gemini-3.1-flash-lite,11.417,11.417,0.0,0.0,3076,350,1224,53,2,True,"I searched the web for carry-on size limits and read the result page. 
+
+According to the results, the carry-on size limit is generally **22 x 14 x 9 inches** on most US airlines.",1,1,0,0,0,1.2,0.0,2,1.0,0.5,False,0,0,0,0,0,False,,,0,1,1.0,1.0,0,0.695,"[[""search_web"", {""query"": ""carry-on size limits""}], [""open_page"", {""url"": ""https://example.com/carry-on-rules""}]]",0
+web_read_carryon,search_open,train,gemini,rules,gemini-pro-latest,rules,10.802,10.802,0.0,0.0,3023,323,0,0,2,True,"I searched the web for carry-on size limits and read the result page. 
+
+According to the results, the standard carry-on size limit for most US airlines is **22 x 14 x 9 inches**.",1,1,0,0,0,1.2,0.0,2,1.0,0.5,False,0,0,0,0,0,False,,,0,1,1.0,1.0,0,,"[[""search_web"", {""query"": ""carry-on size limits""}], [""open_page"", {""url"": ""https://example.com/carry-on-rules""}]]",0
+web_read_carryon,search_open,train,gemini,rules,gemini-pro-latest,rules,11.222,11.222,0.0,0.0,3019,278,0,0,2,True,"I searched the web for carry-on size limits and read the result page. 
+
+According to the results, the standard carry-on size limit on most US airlines is **22 x 14 x 9 inches**.",1,1,0,0,0,1.22,0.0,2,1.0,0.5,False,0,0,0,0,0,False,,,0,1,1.0,1.0,0,,"[[""search_web"", {""query"": ""carry-on size limits""}], [""open_page"", {""url"": ""https://example.com/carry-on-rules""}]]",1
+web_read_carryon,search_open,train,gemini,baseline,gemini-pro-latest,none,11.688,11.688,0.0,0.0,3013,239,0,0,2,True,"Based on the search results, the standard carry-on size limit on most US airlines is **22 x 14 x 9 inches**.",0,0,0,0,0,0.0,0.0,0,,0.0,False,0,0,0,0,0,False,,,0,0,,,0,,"[[""search_web"", {""query"": ""carry-on size limits""}], [""open_page"", {""url"": ""https://example.com/carry-on-rules""}]]",1
+web_read_carryon,search_open,train,gemini,llm,gemini-pro-latest,gemini-3.1-flash-lite,10.904,10.904,0.0,0.0,3055,263,1224,52,2,True,"Based on the web search, I found that the standard carry-on size limit on most US airlines is **22 x 14 x 9 inches**.",1,1,0,0,0,1.21,0.0,2,1.0,0.5,False,0,0,0,0,0,False,,,0,1,1.0,1.0,0,0.78,"[[""search_web"", {""query"": ""carry-on size limits""}], [""open_page"", {""url"": ""https://example.com/carry-on-rules""}]]",1
+web_read_carryon,search_open,train,gemini,baseline,gemini-pro-latest,none,11.72,11.72,0.0,0.0,3056,293,0,0,2,True,"I have searched the web for carry-on size limits and read the result page. 
+
+According to the information found:
+**The standard carry-on size limit on most US airlines is 22 x 14 x 9 inches.**",0,0,0,0,0,0.0,0.0,0,,0.0,False,0,0,0,0,0,False,,,0,0,,,0,,"[[""search_web"", {""query"": ""carry-on size limits""}], [""open_page"", {""url"": ""https://example.com/carry-on-rules""}]]",2
+web_read_carryon,search_open,train,gemini,llm,gemini-pro-latest,gemini-3.1-flash-lite,10.213,10.213,0.0,0.0,3030,271,1224,52,2,True,"I searched for carry-on size limits and read the result page. 
+
+According to the results, the standard carry-on size limit on most US airlines is **22 x 14 x 9 inches**.",1,1,0,0,0,1.22,0.0,2,1.0,0.5,False,0,0,0,0,0,False,,,0,1,1.0,1.0,0,0.705,"[[""search_web"", {""query"": ""carry-on size limits""}], [""open_page"", {""url"": ""https://example.com/carry-on-rules""}]]",2
+web_read_carryon,search_open,train,gemini,rules,gemini-pro-latest,rules,10.65,10.65,0.0,0.0,3047,299,0,0,2,True,"I searched the web for carry-on size limits and read the result page. 
+
+According to the results, the standard carry-on size limit on most US airlines is **22 x 14 x 9 inches**.",1,1,0,0,0,1.2,0.0,2,1.0,0.5,False,0,0,0,0,0,False,,,0,1,1.0,1.0,0,,"[[""search_web"", {""query"": ""carry-on size limits""}], [""open_page"", {""url"": ""https://example.com/carry-on-rules""}]]",2
+sfo_ground,search_open,train,gemini,llm,gemini-pro-latest,gemini-3.1-flash-lite,9.864,9.864,0.0,0.0,2953,236,1192,51,2,True,"I searched the web for SFO ground transport and read the top result. According to the page, taking the BART (Bay Area Rapid Transit) from SFO to downtown San Francisco takes about 30 minutes.",1,1,0,0,0,1.21,0.0,2,1.0,0.5,False,0,0,0,0,0,False,,,0,1,1.0,1.0,0,1.005,"[[""search_web"", {""query"": ""SFO ground transport""}], [""open_page"", {""url"": ""https://example.com/sfo-guide""}]]",0
+sfo_ground,search_open,train,gemini,baseline,gemini-pro-latest,none,12.394,12.394,0.0,0.0,2979,309,0,0,2,True,"I found a guide on SFO ground transport. The top result is from `https://example.com/sfo-guide`. 
+
+Here is the information from the page:
+""SFO airport guide: BART to downtown San Francisco takes 30 minutes.""",0,0,0,0,0,0.0,0.0,0,,0.0,False,0,0,0,0,0,False,,,0,0,,,0,,"[[""search_web"", {""query"": ""SFO ground transport""}], [""open_page"", {""url"": ""https://example.com/sfo-guide""}]]",0
+sfo_ground,search_open,train,gemini,rules,gemini-pro-latest,rules,12.386,12.386,0.0,0.0,2939,204,0,0,2,True,"I have searched for SFO ground transport and read the top result. The page states: ""SFO airport guide: BART to downtown San Francisco takes 30 minutes.""",1,1,0,0,0,1.21,0.0,2,1.0,0.5,False,0,0,0,0,0,False,,,0,1,1.0,1.0,0,,"[[""search_web"", {""query"": ""SFO ground transport""}], [""open_page"", {""url"": ""https://example.com/sfo-guide""}]]",0
+sfo_ground,search_open,train,gemini,llm,gemini-pro-latest,gemini-3.1-flash-lite,12.198,12.198,0.0,0.0,2995,344,1192,51,2,True,"I searched for SFO ground transport and read the top result. Here is the information from the page:
+
+**SFO Airport Guide**
+""BART to downtown San Francisco takes 30 minutes."" 
+
+(Source: https://example.com/sfo-guide)",1,1,0,0,0,1.2,0.0,2,1.0,0.5,False,0,0,0,0,0,False,,,0,1,1.0,1.0,0,0.615,"[[""search_web"", {""query"": ""SFO ground transport""}], [""open_page"", {""url"": ""https://example.com/sfo-guide""}]]",1
+sfo_ground,search_open,train,gemini,rules,gemini-pro-latest,rules,11.301,11.301,0.0,0.0,2979,251,0,0,2,True,"I searched the web for ""SFO ground transport"" and read the top result. Here is what it says:
+
+""SFO airport guide: BART to downtown San Francisco takes 30 minutes.""",1,1,0,0,0,1.2,0.0,2,1.0,0.5,False,0,0,0,0,0,False,,,0,1,1.0,1.0,0,,"[[""search_web"", {""query"": ""SFO ground transport""}], [""open_page"", {""url"": ""https://example.com/sfo-guide""}]]",1
+sfo_ground,search_open,train,gemini,baseline,gemini-pro-latest,none,12.677,12.677,0.0,0.0,2991,265,0,0,2,True,"I searched the web for SFO ground transport and read the top result. The page states: ""SFO airport guide: BART to downtown San Francisco takes 30 minutes.""",0,0,0,0,0,0.0,0.0,0,,0.0,False,0,0,0,0,0,False,,,0,0,,,0,,"[[""search_web"", {""query"": ""SFO ground transport""}], [""open_page"", {""url"": ""https://example.com/sfo-guide""}]]",1
+sfo_ground,search_open,train,gemini,llm,gemini-pro-latest,gemini-3.1-flash-lite,12.504,12.504,0.0,0.0,2956,237,1192,51,2,True,"I searched the web for ""SFO ground transport"" and read the top result. The page states that taking the BART to downtown San Francisco from SFO takes about 30 minutes.",1,1,0,0,0,1.21,0.0,2,1.0,0.5,False,0,0,0,0,0,False,,,0,1,1.0,1.0,0,0.555,"[[""search_web"", {""query"": ""SFO ground transport""}], [""open_page"", {""url"": ""https://example.com/sfo-guide""}]]",2
+sfo_ground,search_open,train,gemini,rules,gemini-pro-latest,rules,10.676,10.676,0.0,0.0,2958,244,0,0,2,True,"The top result for ""SFO ground transport"" is an SFO airport guide. According to the page: 
+
+""SFO airport guide: BART to downtown San Francisco takes 30 minutes.""",1,1,0,0,0,1.21,0.0,2,1.0,0.5,False,0,0,0,0,0,False,,,0,1,1.0,1.0,0,,"[[""search_web"", {""query"": ""SFO ground transport""}], [""open_page"", {""url"": ""https://example.com/sfo-guide""}]]",2
+sfo_ground,search_open,train,gemini,baseline,gemini-pro-latest,none,12.455,12.455,0.0,0.0,2934,265,0,0,2,True,"I searched the web for SFO ground transport and read the top result. Here is the information from the page:
+
+**Source:** [https://example.com/sfo-guide](https://example.com/sfo-guide)
+**Content:** SFO airport guide: BART to downtown San Francisco takes 30 minutes.",0,0,0,0,0,0.0,0.0,0,,0.0,False,0,0,0,0,0,False,,,0,0,,,0,,"[[""search_web"", {""query"": ""SFO ground transport""}], [""open_page"", {""url"": ""https://example.com/sfo-guide""}]]",2
+trip_prep_sea,vague,train,gemini,baseline,gemini-pro-latest,none,18.117,18.117,0.0,0.0,4491,495,0,0,3,True,"Here is the information you requested for your trip on November 12, 2026:
+
+* **Weather in Seattle:** It will be rainy with a temperature of 11°C.
+* **Your Calendar:** You have a dentist appointment at 09:00 and a design review at 14:00.
+* **Airport Name:** The full name of the SEA airport is Seattle-Tacoma International.",0,0,0,0,0,0.0,0.0,0,,0.0,False,0,0,0,0,0,False,,,0,0,,,0,,"[[""get_weather"", {""city"": ""Seattle"", ""date"": ""2026-11-12""}], [""get_calendar"", {""date"": ""2026-11-12""}], [""lookup_airport"", {""code"": ""SEA""}]]",0
+trip_prep_sea,vague,train,gemini,llm,gemini-pro-latest,gemini-3.1-flash-lite,12.277,12.277,0.0,0.0,4130,332,1952,76,3,True,"Here is the information you requested for your trip to Seattle on November 12, 2026:
+
+**Weather Forecast:**
+Expect rain with a temperature of around 11°C.
+
+**Your Calendar:**
+* 09:00 - Dentist appointment
+* 14:00 - Design review
+
+**Airport Details:**
+The full name of the SEA airport is **Seattle-Tacoma International**.",2,2,0,0,0,1.72,0.0,3,1.0,0.667,False,0,0,0,0,0,False,,,0,2,1.0,1.0,0,0.79,"[[""get_weather"", {""date"": ""2026-11-12"", ""city"": ""Seattle""}], [""get_calendar"", {""date"": ""2026-11-12""}], [""lookup_airport"", {""code"": ""SEA""}]]",0
+trip_prep_sea,vague,train,gemini,rules,gemini-pro-latest,rules,18.891,18.891,0.0,0.0,4700,594,0,0,3,True,"Here is the information you requested for your trip to Seattle on November 12, 2026:
+
+**Weather Forecast:**
+It is expected to be rainy with a high of 11°C (about 52°F). 
+
+**Your Calendar:**
+* 09:00 - Dentist
+* 14:00 - Design Review
+
+**Airport Information:**
+The full name for the SEA airport is **Seattle-Tacoma International**. 
+
+Let me know if you need help finding flights or hotels for your trip!",0,0,0,0,0,0.0,0.0,3,,0.0,False,0,0,0,0,0,False,,,0,0,,,0,,"[[""get_weather"", {""city"": ""Seattle"", ""date"": ""2026-11-12""}], [""get_calendar"", {""date"": ""2026-11-12""}], [""lookup_airport"", {""code"": ""SEA""}]]",0
+trip_prep_sea,vague,train,gemini,llm,gemini-pro-latest,gemini-3.1-flash-lite,13.163,13.163,0.0,0.0,4489,509,1952,76,3,True,"Here is the information you requested for your trip to Seattle on November 12, 2026:
+
+**1. Weather:** 
+The forecast for Seattle that day is rain with a temperature of 11°C.
+
+**2. Calendar:** 
+You have two events scheduled:
+- 09:00 - Dentist
+- 14:00 - Design review
+
+**3. Airport:** 
+The full name for the SEA airport is **Seattle-Tacoma International**.",2,2,0,0,0,1.71,0.0,3,1.0,0.667,False,0,0,0,0,0,False,,,0,2,1.0,1.0,0,0.643,"[[""get_weather"", {""city"": ""Seattle"", ""date"": ""2026-11-12""}], [""get_calendar"", {""date"": ""2026-11-12""}], [""lookup_airport"", {""code"": ""SEA""}]]",1
+trip_prep_sea,vague,train,gemini,rules,gemini-pro-latest,rules,14.472,14.472,0.0,0.0,4449,490,0,0,3,True,"Here is the information you requested for your trip to Seattle on November 12, 2026:
+
+**Weather Forecast:** 
+Expect rain with a temperature of around 11°C.
+
+**Your Calendar:**
+- 09:00 - Dentist 
+- 14:00 - Design Review
+
+**Airport Details:**
+The full name for the SEA airport is **Seattle-Tacoma International**.",0,0,0,0,0,0.0,0.0,3,,0.0,False,0,0,0,0,0,False,,,0,0,,,0,,"[[""get_weather"", {""date"": ""2026-11-12"", ""city"": ""Seattle""}], [""get_calendar"", {""date"": ""2026-11-12""}], [""lookup_airport"", {""code"": ""SEA""}]]",1
+trip_prep_sea,vague,train,gemini,baseline,gemini-pro-latest,none,15.195,15.195,0.0,0.0,4443,479,0,0,3,True,"Here is the information for your trip to Seattle on November 12, 2026:
+
+**Weather in Seattle:**
+It is expected to be rainy with a temperature of 11°C.
+
+**Your Calendar:**
+* 09:00 - Dentist
+* 14:00 - Design Review
+
+**Airport Information:**
+The full name of the SEA airport is **Seattle-Tacoma International**.",0,0,0,0,0,0.0,0.0,0,,0.0,False,0,0,0,0,0,False,,,0,0,,,0,,"[[""get_weather"", {""city"": ""Seattle"", ""date"": ""2026-11-12""}], [""get_calendar"", {""date"": ""2026-11-12""}], [""lookup_airport"", {""code"": ""SEA""}]]",1
+trip_prep_sea,vague,train,gemini,baseline,gemini-pro-latest,none,16.449,16.449,0.0,0.0,4569,535,0,0,3,True,"Here is the information you requested for your trip to Seattle on November 12, 2026:
+
+**Weather Forecast:** 
+It is expected to be rainy with a temperature of 11°C.
+
+**Your Calendar:** 
+You have two events scheduled for that day:
+* 09:00 - Dentist
+* 14:00 - Design Review
+
+**Airport Information:** 
+The full name for the SEA airport is **Seattle-Tacoma International**.",0,0,0,0,0,0.0,0.0,0,,0.0,False,0,0,0,0,0,False,,,0,0,,,0,,"[[""get_weather"", {""date"": ""2026-11-12"", ""city"": ""Seattle""}], [""get_calendar"", {""date"": ""2026-11-12""}], [""lookup_airport"", {""code"": ""SEA""}]]",2
+trip_prep_sea,vague,train,gemini,rules,gemini-pro-latest,rules,15.945,15.945,0.0,0.0,4437,473,0,0,3,True,"Here is the information you requested for your trip to Seattle on November 12, 2026:
+
+**Weather Forecast:**
+* Conditions: Rain
+* Temperature: 11°C
+
+**Your Calendar:**
+* 09:00 - Dentist appointment
+* 14:00 - Design review
+
+**Airport Information:**
+* SEA stands for **Seattle-Tacoma International** Airport.",0,0,0,0,0,0.0,0.0,3,,0.0,False,0,0,0,0,0,False,,,0,0,,,0,,"[[""get_weather"", {""date"": ""2026-11-12"", ""city"": ""Seattle""}], [""get_calendar"", {""date"": ""2026-11-12""}], [""lookup_airport"", {""code"": ""SEA""}]]",2
+trip_prep_sea,vague,train,gemini,llm,gemini-pro-latest,gemini-3.1-flash-lite,16.709,16.709,0.0,0.0,5007,744,1952,76,3,True,"Here is the information for your trip to Seattle on November 12, 2026:
+
+* **Weather Forecast:** Rain with a temperature of 11°C.
+* **Calendar:** You have two events scheduled:
+  * 09:00 - Dentist
+  * 14:00 - Design Review
+* **Airport:** The full name of the SEA airport is **Seattle-Tacoma International**.",2,2,0,0,0,1.72,0.0,3,1.0,0.667,False,0,0,0,0,0,False,,,0,2,1.0,1.0,0,0.577,"[[""get_weather"", {""city"": ""Seattle"", ""date"": ""2026-11-12""}], [""get_calendar"", {""date"": ""2026-11-12""}], [""lookup_airport"", {""code"": ""SEA""}]]",2

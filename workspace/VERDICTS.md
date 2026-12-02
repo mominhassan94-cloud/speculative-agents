@@ -3,7 +3,7 @@
 Written Dec 1 from `workspace/results/*.csv` (booleans counted as "True"/"False" text, not numbers) and
 `workspace/figures/*.png`. Everything runs on **mock tools with simulated latency**. "Live" means the guesser is the
 real Gemini Flash-Lite model. The agent is **scripted** in the held-out live run (setup 2, simulated think time) and a
-real Gemini Pro model only in the train run (setup 3, 55 runs, capped by the daily quota).
+real Gemini Pro model only in the train run (setup 3, 90 of 126 runs so far, capped by the daily quota).
 
 | ID | Hypothesis (short) | Verdict | Evidence |
 |---|---|---|---|
@@ -82,8 +82,8 @@ From the live CSVs (paired by task and rep against baseline).
 
 The guesser adds about 40% more tokens than the Pro agent used in the same run (token counts only; Flash-Lite is
 cheaper per token and we did not compute dollars). It also cuts wasted tool-seconds by about 9x versus rules (0.21 s
-vs 1.86 s per run on held-out). The only run with a real Pro agent is small (n=18) and its 7% saving has no
-confidence interval.
+vs 1.86 s per run on held-out). The token row above is from the first 18 Pro-agent runs; the speed result for all 30 pairs is in
+"Setup 3 resumed" below.
 
 ## Extra experiment E: real tools (Open-Meteo and Wikipedia, no mock latency)
 
@@ -197,6 +197,25 @@ but n = 6 is too small for the CI to exclude zero. It is not lossless (the agent
 answers were correct in all runs here. With G, the stack is: one-call-per-turn baseline 16.9 s, parallel calls 10.7-11.2
 s, plus turn-skip about 10.3 s.
 
+## Setup 3 resumed: real Pro agent, mock tools with 1-3 s latency (Dec 2)
+
+`python run_eval.py --brain gemini --split train --scale 1 --modes baseline,llm,rules --reps 3 --out
+workspace/results/live_train_setup3_pro_20261124.csv --resume` added 35 runs before the Pro daily cap: 90 of 126 runs,
+10 of 14 train tasks complete. Agent `gemini-pro-latest` in all 90 rows; one call per turn (no `--parallel`).
+
+| mode | pairs | paired speedup (geo-mean) | mean saved per run (95% CI, bootstrap) | faster than baseline | hits / launched | correct |
+|---|---|---|---|---|---|---|
+| LLM guesser | 30 | 1.09x | 1.54 s (0.82 to 2.28) | 22 of 30 | 50 / 51 | 29 / 30 |
+| rules | 30 | 1.06x | 1.12 s (0.38 to 1.91) | 22 of 30 | 32 / 39 | 30 / 30 |
+
+Baseline mean 18.0 s. 88 of 90 runs correct; the 2 misses (`cheap_web_injection`, one baseline and one LLM run) made the
+same calls as the correct runs and phrased the answer without an expected word, so they are agent variance, not
+speculation. 0 early side effects.
+
+Reading: **with a real Pro agent, speculation does pay when tools are slow** (here simulated 1-3 s): the CI excludes zero.
+Compare F/G (same Pro agent, real tools of about 0.35 s): 0.98-1.01x. The difference is the tool latency there is to hide,
+as H1 predicts. Limits: the tools are mock (simulated latency), and the agent makes one call per turn.
+
 ## Headline results beyond the hypotheses
 
 - **Held-out, live Gemini Flash-Lite guesser with a scripted agent (setup 2, 8 of 12 tasks x 10 reps, 435 runs, all correct):** oracle 1.31x, Gemini
@@ -217,6 +236,6 @@ s, plus turn-skip about 10.3 s.
 
 ## Not done
 
-- H6 threshold sweep (offline replay only); most of live setup 3 (Pro cap of 250 requests/day).
+- H6 threshold sweep (offline replay only); setup 3 has 36 of 126 runs left (4 train tasks; Pro cap of 250 requests/day).
 - Real tools: done with a scripted agent (E) and a small Pro-agent run (F, 12 runs, 2 tasks); the Pro-agent arm is too small to detect a ~2% effect.
 - Live runs are small (tens to hundreds of runs); no confidence intervals were computed here.
