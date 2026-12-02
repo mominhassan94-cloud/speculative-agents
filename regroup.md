@@ -49,7 +49,7 @@ Supported: H1, H2, H3, H6 (LLM guesser only), H7, H8, H9, H10. Refuted: H4 (mine
       cheaper Flash-Lite agent. It prints the agent and guesser model at the start; check them.
 - [x] Recount the CSV yourself (paired speedup vs baseline, correctness, hits/launched, too_late) and add a short
       section to `workspace/VERDICTS.md`. Count booleans as the text "True"/"False" (we mis-summed once).
-- [x] If quota allows: the 4 missing held-out tasks (done) and the rest of live setup 3 (not yet).
+- [x] If quota allows: the 4 missing held-out tasks (done) and the rest of live setup 3 (90 of 126 done; 36 left for after the Pro reset).
 - [x] Read `workspace/VERDICTS.md` and say here if any verdict looks wrong. (No verdict wrong; fixed H9 and H5 wording.)
 
 ## Do now (Momin + Claude)
@@ -73,3 +73,4 @@ Supported: H1, H2, H3, H6 (LLM guesser only), H7, H8, H9, H10. Refuted: H4 (mine
 - Dec 1 23:5x Khizar+Claude: G (#9) parallel calls in one turn, Pro baseline 16.9 s -> 11.2 s (1.52x). H (#10) turn-skipping prototype (`turnskip.py`): prefetch the agent's predicted next batch and inject it as its own calls; Flash-Lite agent turns 3.06 -> 2.28 but 1.01x (a Flash-Lite turn costs about what the guess costs); predicted ~1.15x with Pro, not measured. Not lossless. #10 also fixes a `--parallel` crash on one-call turns and the H9/H5 wording in `VERDICTS.md`. Held-out 4 missing tasks re-running at `--scale 1` (first try used the 0.1 default; discarded).
 - Dec 2 00:1x Khizar+Claude: held-out 4 missing tasks (240 runs, all correct): LLM 1.10x, all 12 held-out tasks LLM 1.13x, oracle 1.27x; the one early-side-effect flag in setup 2 is the pre-`a9e6770` mined-fit artifact (H7 stands). In `VERDICTS.md`.
 - Dec 2 00:1x Khizar+Claude: H on a Pro agent (12 runs, all correct): turn-skip 2 turns vs 3, 1.07x (median 1.14x, 5 of 6 pairs faster, CI includes zero; 1.17x without one outlier). In `VERDICTS.md` section H.
+- Dec 2 00:4x Khizar+Claude: setup 3 resumed to 90/126 (Pro agent, mock 1-3 s tools): LLM 1.09x, 1.54 s saved (CI 0.82-2.28), rules 1.06x. With real 0.35 s tools the same Pro agent got 0.98-1.01x (F/G): the gain needs slow tools. In `VERDICTS.md`.

@@ -386,3 +386,175 @@
 {"task": "flights_compare_sea", "mode": "llm", "rep": 0, "t": 9.7981, "kind": "spec_launch", "tool": "get_fare_details", "args": {"flight_id": "DL1207"}, "conf": 1.0, "spec": "read"}
 {"task": "flights_compare_sea", "mode": "llm", "rep": 0, "t": 12.1702, "kind": "real_call", "tool": "get_fare_details", "args": {"flight_id": "DL1207"}, "hit": true, "saved_s": 1.5006, "step": 3}
 {"task": "flights_compare_sea", "mode": "llm", "rep": 0, "t": 13.0363, "kind": "no_guess", "tool": null, "args": null, "step": 3}
+{"task": "flights_compare_sea", "mode": "rules", "rep": 0, "t": 5.7119, "kind": "real_call", "tool": "search_flights", "args": {"date": "2026-11-12", "dest": "SEA", "origin": "AUS"}, "hit": false, "saved_s": 0.0, "step": 1}
+{"task": "flights_compare_sea", "mode": "rules", "rep": 0, "t": 5.7123, "kind": "guess", "tool": "get_fare_details", "args": {"flight_id": "AS331"}, "conf": 0.8, "step": 1}
+{"task": "flights_compare_sea", "mode": "rules", "rep": 0, "t": 5.7147, "kind": "spec_launch", "tool": "get_fare_details", "args": {"flight_id": "AS331"}, "conf": 0.8, "spec": "read"}
+{"task": "flights_compare_sea", "mode": "rules", "rep": 0, "t": 8.7589, "kind": "real_call", "tool": "get_fare_details", "args": {"flight_id": "AS331"}, "hit": true, "saved_s": 1.5059, "step": 2}
+{"task": "flights_compare_sea", "mode": "rules", "rep": 0, "t": 8.7622, "kind": "guess", "tool": "get_fare_details", "args": {"flight_id": "DL1207"}, "conf": 0.7, "step": 2}
+{"task": "flights_compare_sea", "mode": "rules", "rep": 0, "t": 8.7623, "kind": "spec_launch", "tool": "get_fare_details", "args": {"flight_id": "DL1207"}, "conf": 0.7, "spec": "read"}
+{"task": "flights_compare_sea", "mode": "rules", "rep": 0, "t": 11.3811, "kind": "real_call", "tool": "get_fare_details", "args": {"flight_id": "DL1207"}, "hit": true, "saved_s": 1.5071, "step": 3}
+{"task": "flights_compare_sea", "mode": "rules", "rep": 0, "t": 11.3855, "kind": "no_guess", "tool": null, "args": null, "step": 3}
+{"task": "flights_compare_sea", "mode": "baseline", "rep": 0, "t": 5.5185, "kind": "real_call", "tool": "search_flights", "args": {"date": "2026-11-12", "origin": "AUS", "dest": "SEA"}, "hit": false, "saved_s": 0.0, "step": 1}
+{"task": "flights_compare_sea", "mode": "baseline", "rep": 0, "t": 10.4998, "kind": "real_call", "tool": "get_fare_details", "args": {"flight_id": "AS331"}, "hit": false, "saved_s": 0.0, "step": 2}
+{"task": "flights_compare_sea", "mode": "baseline", "rep": 0, "t": 14.4344, "kind": "real_call", "tool": "get_fare_details", "args": {"flight_id": "DL1207"}, "hit": false, "saved_s": 0.0, "step": 3}
+{"task": "flights_compare_sea", "mode": "rules", "rep": 1, "t": 5.7559, "kind": "real_call", "tool": "search_flights", "args": {"dest": "SEA", "date": "2026-11-12", "origin": "AUS"}, "hit": false, "saved_s": 0.0, "step": 1}
+{"task": "flights_compare_sea", "mode": "rules", "rep": 1, "t": 5.7563, "kind": "guess", "tool": "get_fare_details", "args": {"flight_id": "AS331"}, "conf": 0.8, "step": 1}
+{"task": "flights_compare_sea", "mode": "rules", "rep": 1, "t": 5.7599, "kind": "spec_launch", "tool": "get_fare_details", "args": {"flight_id": "AS331"}, "conf": 0.8, "spec": "read"}
+{"task": "flights_compare_sea", "mode": "rules", "rep": 1, "t": 9.1115, "kind": "real_call", "tool": "get_fare_details", "args": {"flight_id": "AS331"}, "hit": true, "saved_s": 1.5035, "step": 2}
+{"task": "flights_compare_sea", "mode": "rules", "rep": 1, "t": 9.1142, "kind": "guess", "tool": "get_fare_details", "args": {"flight_id": "DL1207"}, "conf": 0.7, "step": 2}
+{"task": "flights_compare_sea", "mode": "rules", "rep": 1, "t": 9.1143, "kind": "spec_launch", "tool": "get_fare_details", "args": {"flight_id": "DL1207"}, "conf": 0.7, "spec": "read"}
+{"task": "flights_compare_sea", "mode": "rules", "rep": 1, "t": 11.6078, "kind": "real_call", "tool": "get_fare_details", "args": {"flight_id": "DL1207"}, "hit": true, "saved_s": 1.5033, "step": 3}
+{"task": "flights_compare_sea", "mode": "rules", "rep": 1, "t": 11.6097, "kind": "no_guess", "tool": null, "args": null, "step": 3}
+{"task": "flights_compare_sea", "mode": "llm", "rep": 1, "t": 5.7574, "kind": "real_call", "tool": "search_flights", "args": {"origin": "AUS", "date": "2026-11-12", "dest": "SEA"}, "hit": false, "saved_s": 0.0, "step": 1}
+{"task": "flights_compare_sea", "mode": "llm", "rep": 1, "t": 6.8928, "kind": "guess", "tool": "get_fare_details", "args": {"flight_id": "AS331"}, "conf": 1.0, "step": 1}
+{"task": "flights_compare_sea", "mode": "llm", "rep": 1, "t": 6.893, "kind": "spec_launch", "tool": "get_fare_details", "args": {"flight_id": "AS331"}, "conf": 1.0, "spec": "read"}
+{"task": "flights_compare_sea", "mode": "llm", "rep": 1, "t": 8.5572, "kind": "real_call", "tool": "get_fare_details", "args": {"flight_id": "AS331"}, "hit": true, "saved_s": 1.5003, "step": 2}
+{"task": "flights_compare_sea", "mode": "llm", "rep": 1, "t": 9.0587, "kind": "guess", "tool": "get_fare_details", "args": {"flight_id": "DL1207"}, "conf": 1.0, "step": 2}
+{"task": "flights_compare_sea", "mode": "llm", "rep": 1, "t": 9.0588, "kind": "spec_launch", "tool": "get_fare_details", "args": {"flight_id": "DL1207"}, "conf": 1.0, "spec": "read"}
+{"task": "flights_compare_sea", "mode": "llm", "rep": 1, "t": 11.3198, "kind": "real_call", "tool": "get_fare_details", "args": {"flight_id": "DL1207"}, "hit": true, "saved_s": 1.5107, "step": 3}
+{"task": "flights_compare_sea", "mode": "llm", "rep": 1, "t": 12.0765, "kind": "no_guess", "tool": null, "args": null, "step": 3}
+{"task": "flights_compare_sea", "mode": "baseline", "rep": 1, "t": 6.3675, "kind": "real_call", "tool": "search_flights", "args": {"origin": "AUS", "date": "2026-11-12", "dest": "SEA"}, "hit": false, "saved_s": 0.0, "step": 1}
+{"task": "flights_compare_sea", "mode": "baseline", "rep": 1, "t": 10.9567, "kind": "real_call", "tool": "get_fare_details", "args": {"flight_id": "AS331"}, "hit": false, "saved_s": 0.0, "step": 2}
+{"task": "flights_compare_sea", "mode": "baseline", "rep": 1, "t": 14.7573, "kind": "real_call", "tool": "get_fare_details", "args": {"flight_id": "DL1207"}, "hit": false, "saved_s": 0.0, "step": 3}
+{"task": "flights_compare_sea", "mode": "llm", "rep": 2, "t": 5.8183, "kind": "real_call", "tool": "search_flights", "args": {"origin": "AUS", "date": "2026-11-12", "dest": "SEA"}, "hit": false, "saved_s": 0.0, "step": 1}
+{"task": "flights_compare_sea", "mode": "llm", "rep": 2, "t": 6.9026, "kind": "guess", "tool": "get_fare_details", "args": {"flight_id": "AS331"}, "conf": 1.0, "step": 1}
+{"task": "flights_compare_sea", "mode": "llm", "rep": 2, "t": 6.9033, "kind": "spec_launch", "tool": "get_fare_details", "args": {"flight_id": "AS331"}, "conf": 1.0, "spec": "read"}
+{"task": "flights_compare_sea", "mode": "llm", "rep": 2, "t": 9.572, "kind": "real_call", "tool": "get_fare_details", "args": {"flight_id": "AS331"}, "hit": true, "saved_s": 1.51, "step": 2}
+{"task": "flights_compare_sea", "mode": "llm", "rep": 2, "t": 10.5374, "kind": "guess", "tool": "get_fare_details", "args": {"flight_id": "DL1207"}, "conf": 1.0, "step": 2}
+{"task": "flights_compare_sea", "mode": "llm", "rep": 2, "t": 10.5376, "kind": "spec_launch", "tool": "get_fare_details", "args": {"flight_id": "DL1207"}, "conf": 1.0, "spec": "read"}
+{"task": "flights_compare_sea", "mode": "llm", "rep": 2, "t": 12.3902, "kind": "real_call", "tool": "get_fare_details", "args": {"flight_id": "DL1207"}, "hit": true, "saved_s": 1.5013, "step": 3}
+{"task": "flights_compare_sea", "mode": "llm", "rep": 2, "t": 12.798, "kind": "no_guess", "tool": null, "args": null, "step": 3}
+{"task": "flights_compare_sea", "mode": "baseline", "rep": 2, "t": 5.6722, "kind": "real_call", "tool": "search_flights", "args": {"date": "2026-11-12", "dest": "SEA", "origin": "AUS"}, "hit": false, "saved_s": 0.0, "step": 1}
+{"task": "flights_compare_sea", "mode": "baseline", "rep": 2, "t": 9.8197, "kind": "real_call", "tool": "get_fare_details", "args": {"flight_id": "AS331"}, "hit": false, "saved_s": 0.0, "step": 2}
+{"task": "flights_compare_sea", "mode": "baseline", "rep": 2, "t": 14.0254, "kind": "real_call", "tool": "get_fare_details", "args": {"flight_id": "DL1207"}, "hit": false, "saved_s": 0.0, "step": 3}
+{"task": "flights_compare_sea", "mode": "rules", "rep": 2, "t": 5.1551, "kind": "real_call", "tool": "search_flights", "args": {"origin": "AUS", "dest": "SEA", "date": "2026-11-12"}, "hit": false, "saved_s": 0.0, "step": 1}
+{"task": "flights_compare_sea", "mode": "rules", "rep": 2, "t": 5.1554, "kind": "guess", "tool": "get_fare_details", "args": {"flight_id": "AS331"}, "conf": 0.8, "step": 1}
+{"task": "flights_compare_sea", "mode": "rules", "rep": 2, "t": 5.1583, "kind": "spec_launch", "tool": "get_fare_details", "args": {"flight_id": "AS331"}, "conf": 0.8, "spec": "read"}
+{"task": "flights_compare_sea", "mode": "rules", "rep": 2, "t": 8.0892, "kind": "real_call", "tool": "get_fare_details", "args": {"flight_id": "AS331"}, "hit": true, "saved_s": 1.5121, "step": 2}
+{"task": "flights_compare_sea", "mode": "rules", "rep": 2, "t": 8.0948, "kind": "guess", "tool": "get_fare_details", "args": {"flight_id": "DL1207"}, "conf": 0.7, "step": 2}
+{"task": "flights_compare_sea", "mode": "rules", "rep": 2, "t": 8.0948, "kind": "spec_launch", "tool": "get_fare_details", "args": {"flight_id": "DL1207"}, "conf": 0.7, "spec": "read"}
+{"task": "flights_compare_sea", "mode": "rules", "rep": 2, "t": 10.8653, "kind": "real_call", "tool": "get_fare_details", "args": {"flight_id": "DL1207"}, "hit": true, "saved_s": 1.5023, "step": 3}
+{"task": "flights_compare_sea", "mode": "rules", "rep": 2, "t": 10.8689, "kind": "no_guess", "tool": null, "args": null, "step": 3}
+{"task": "web_read_carryon", "mode": "baseline", "rep": 0, "t": 4.5058, "kind": "real_call", "tool": "search_web", "args": {"query": "carry-on size limits"}, "hit": false, "saved_s": 0.0, "step": 1}
+{"task": "web_read_carryon", "mode": "baseline", "rep": 0, "t": 8.5517, "kind": "real_call", "tool": "open_page", "args": {"url": "https://example.com/carry-on-rules"}, "hit": false, "saved_s": 0.0, "step": 2}
+{"task": "web_read_carryon", "mode": "llm", "rep": 0, "t": 5.4072, "kind": "real_call", "tool": "search_web", "args": {"query": "carry-on size limits"}, "hit": false, "saved_s": 0.0, "step": 1}
+{"task": "web_read_carryon", "mode": "llm", "rep": 0, "t": 6.2405, "kind": "guess", "tool": "open_page", "args": {"url": "https://example.com/carry-on-rules"}, "conf": 1.0, "step": 1}
+{"task": "web_read_carryon", "mode": "llm", "rep": 0, "t": 6.2409, "kind": "spec_launch", "tool": "open_page", "args": {"url": "https://example.com/carry-on-rules"}, "conf": 1.0, "spec": "read"}
+{"task": "web_read_carryon", "mode": "llm", "rep": 0, "t": 8.1361, "kind": "real_call", "tool": "open_page", "args": {"url": "https://example.com/carry-on-rules"}, "hit": true, "saved_s": 1.2007, "step": 2}
+{"task": "web_read_carryon", "mode": "llm", "rep": 0, "t": 8.6995, "kind": "no_guess", "tool": null, "args": null, "step": 2}
+{"task": "web_read_carryon", "mode": "rules", "rep": 0, "t": 5.0351, "kind": "real_call", "tool": "search_web", "args": {"query": "carry-on size limits"}, "hit": false, "saved_s": 0.0, "step": 1}
+{"task": "web_read_carryon", "mode": "rules", "rep": 0, "t": 5.0356, "kind": "guess", "tool": "open_page", "args": {"url": "https://example.com/carry-on-rules"}, "conf": 0.75, "step": 1}
+{"task": "web_read_carryon", "mode": "rules", "rep": 0, "t": 5.0391, "kind": "spec_launch", "tool": "open_page", "args": {"url": "https://example.com/carry-on-rules"}, "conf": 0.75, "spec": "read"}
+{"task": "web_read_carryon", "mode": "rules", "rep": 0, "t": 7.9387, "kind": "real_call", "tool": "open_page", "args": {"url": "https://example.com/carry-on-rules"}, "hit": true, "saved_s": 1.2019, "step": 2}
+{"task": "web_read_carryon", "mode": "rules", "rep": 0, "t": 7.9418, "kind": "no_guess", "tool": null, "args": null, "step": 2}
+{"task": "web_read_carryon", "mode": "rules", "rep": 1, "t": 5.6723, "kind": "real_call", "tool": "search_web", "args": {"query": "carry-on size limits"}, "hit": false, "saved_s": 0.0, "step": 1}
+{"task": "web_read_carryon", "mode": "rules", "rep": 1, "t": 5.673, "kind": "guess", "tool": "open_page", "args": {"url": "https://example.com/carry-on-rules"}, "conf": 0.75, "step": 1}
+{"task": "web_read_carryon", "mode": "rules", "rep": 1, "t": 5.6796, "kind": "spec_launch", "tool": "open_page", "args": {"url": "https://example.com/carry-on-rules"}, "conf": 0.75, "spec": "read"}
+{"task": "web_read_carryon", "mode": "rules", "rep": 1, "t": 8.9256, "kind": "real_call", "tool": "open_page", "args": {"url": "https://example.com/carry-on-rules"}, "hit": true, "saved_s": 1.2158, "step": 2}
+{"task": "web_read_carryon", "mode": "rules", "rep": 1, "t": 8.9307, "kind": "no_guess", "tool": null, "args": null, "step": 2}
+{"task": "web_read_carryon", "mode": "baseline", "rep": 1, "t": 5.0757, "kind": "real_call", "tool": "search_web", "args": {"query": "carry-on size limits"}, "hit": false, "saved_s": 0.0, "step": 1}
+{"task": "web_read_carryon", "mode": "baseline", "rep": 1, "t": 8.9479, "kind": "real_call", "tool": "open_page", "args": {"url": "https://example.com/carry-on-rules"}, "hit": false, "saved_s": 0.0, "step": 2}
+{"task": "web_read_carryon", "mode": "llm", "rep": 1, "t": 5.4009, "kind": "real_call", "tool": "search_web", "args": {"query": "carry-on size limits"}, "hit": false, "saved_s": 0.0, "step": 1}
+{"task": "web_read_carryon", "mode": "llm", "rep": 1, "t": 6.1261, "kind": "guess", "tool": "open_page", "args": {"url": "https://example.com/carry-on-rules"}, "conf": 1.0, "step": 1}
+{"task": "web_read_carryon", "mode": "llm", "rep": 1, "t": 6.1265, "kind": "spec_launch", "tool": "open_page", "args": {"url": "https://example.com/carry-on-rules"}, "conf": 1.0, "spec": "read"}
+{"task": "web_read_carryon", "mode": "llm", "rep": 1, "t": 7.9667, "kind": "real_call", "tool": "open_page", "args": {"url": "https://example.com/carry-on-rules"}, "hit": true, "saved_s": 1.2064, "step": 2}
+{"task": "web_read_carryon", "mode": "llm", "rep": 1, "t": 8.8126, "kind": "no_guess", "tool": null, "args": null, "step": 2}
+{"task": "web_read_carryon", "mode": "baseline", "rep": 2, "t": 5.5975, "kind": "real_call", "tool": "search_web", "args": {"query": "carry-on size limits"}, "hit": false, "saved_s": 0.0, "step": 1}
+{"task": "web_read_carryon", "mode": "baseline", "rep": 2, "t": 9.1976, "kind": "real_call", "tool": "open_page", "args": {"url": "https://example.com/carry-on-rules"}, "hit": false, "saved_s": 0.0, "step": 2}
+{"task": "web_read_carryon", "mode": "llm", "rep": 2, "t": 5.0822, "kind": "real_call", "tool": "search_web", "args": {"query": "carry-on size limits"}, "hit": false, "saved_s": 0.0, "step": 1}
+{"task": "web_read_carryon", "mode": "llm", "rep": 2, "t": 5.7331, "kind": "guess", "tool": "open_page", "args": {"url": "https://example.com/carry-on-rules"}, "conf": 1.0, "step": 1}
+{"task": "web_read_carryon", "mode": "llm", "rep": 2, "t": 5.7334, "kind": "spec_launch", "tool": "open_page", "args": {"url": "https://example.com/carry-on-rules"}, "conf": 1.0, "spec": "read"}
+{"task": "web_read_carryon", "mode": "llm", "rep": 2, "t": 7.5886, "kind": "real_call", "tool": "open_page", "args": {"url": "https://example.com/carry-on-rules"}, "hit": true, "saved_s": 1.2153, "step": 2}
+{"task": "web_read_carryon", "mode": "llm", "rep": 2, "t": 8.355, "kind": "no_guess", "tool": null, "args": null, "step": 2}
+{"task": "web_read_carryon", "mode": "rules", "rep": 2, "t": 5.1486, "kind": "real_call", "tool": "search_web", "args": {"query": "carry-on size limits"}, "hit": false, "saved_s": 0.0, "step": 1}
+{"task": "web_read_carryon", "mode": "rules", "rep": 2, "t": 5.1489, "kind": "guess", "tool": "open_page", "args": {"url": "https://example.com/carry-on-rules"}, "conf": 0.75, "step": 1}
+{"task": "web_read_carryon", "mode": "rules", "rep": 2, "t": 5.1508, "kind": "spec_launch", "tool": "open_page", "args": {"url": "https://example.com/carry-on-rules"}, "conf": 0.75, "spec": "read"}
+{"task": "web_read_carryon", "mode": "rules", "rep": 2, "t": 7.726, "kind": "real_call", "tool": "open_page", "args": {"url": "https://example.com/carry-on-rules"}, "hit": true, "saved_s": 1.2028, "step": 2}
+{"task": "web_read_carryon", "mode": "rules", "rep": 2, "t": 7.7299, "kind": "no_guess", "tool": null, "args": null, "step": 2}
+{"task": "sfo_ground", "mode": "llm", "rep": 0, "t": 4.676, "kind": "real_call", "tool": "search_web", "args": {"query": "SFO ground transport"}, "hit": false, "saved_s": 0.0, "step": 1}
+{"task": "sfo_ground", "mode": "llm", "rep": 0, "t": 5.7293, "kind": "guess", "tool": "open_page", "args": {"url": "https://example.com/sfo-guide"}, "conf": 1.0, "step": 1}
+{"task": "sfo_ground", "mode": "llm", "rep": 0, "t": 5.7298, "kind": "spec_launch", "tool": "open_page", "args": {"url": "https://example.com/sfo-guide"}, "conf": 1.0, "spec": "read"}
+{"task": "sfo_ground", "mode": "llm", "rep": 0, "t": 7.3224, "kind": "real_call", "tool": "open_page", "args": {"url": "https://example.com/sfo-guide"}, "hit": true, "saved_s": 1.2137, "step": 2}
+{"task": "sfo_ground", "mode": "llm", "rep": 0, "t": 8.2889, "kind": "no_guess", "tool": null, "args": null, "step": 2}
+{"task": "sfo_ground", "mode": "baseline", "rep": 0, "t": 4.805, "kind": "real_call", "tool": "search_web", "args": {"query": "SFO ground transport"}, "hit": false, "saved_s": 0.0, "step": 1}
+{"task": "sfo_ground", "mode": "baseline", "rep": 0, "t": 9.1386, "kind": "real_call", "tool": "open_page", "args": {"url": "https://example.com/sfo-guide"}, "hit": false, "saved_s": 0.0, "step": 2}
+{"task": "sfo_ground", "mode": "rules", "rep": 0, "t": 6.7582, "kind": "real_call", "tool": "search_web", "args": {"query": "SFO ground transport"}, "hit": false, "saved_s": 0.0, "step": 1}
+{"task": "sfo_ground", "mode": "rules", "rep": 0, "t": 6.7591, "kind": "guess", "tool": "open_page", "args": {"url": "https://example.com/sfo-guide"}, "conf": 0.75, "step": 1}
+{"task": "sfo_ground", "mode": "rules", "rep": 0, "t": 6.766, "kind": "spec_launch", "tool": "open_page", "args": {"url": "https://example.com/sfo-guide"}, "conf": 0.75, "spec": "read"}
+{"task": "sfo_ground", "mode": "rules", "rep": 0, "t": 9.2782, "kind": "real_call", "tool": "open_page", "args": {"url": "https://example.com/sfo-guide"}, "hit": true, "saved_s": 1.2109, "step": 2}
+{"task": "sfo_ground", "mode": "rules", "rep": 0, "t": 9.2822, "kind": "no_guess", "tool": null, "args": null, "step": 2}
+{"task": "sfo_ground", "mode": "llm", "rep": 1, "t": 5.2068, "kind": "real_call", "tool": "search_web", "args": {"query": "SFO ground transport"}, "hit": false, "saved_s": 0.0, "step": 1}
+{"task": "sfo_ground", "mode": "llm", "rep": 1, "t": 5.8362, "kind": "guess", "tool": "open_page", "args": {"url": "https://example.com/sfo-guide"}, "conf": 1.0, "step": 1}
+{"task": "sfo_ground", "mode": "llm", "rep": 1, "t": 5.8366, "kind": "spec_launch", "tool": "open_page", "args": {"url": "https://example.com/sfo-guide"}, "conf": 1.0, "spec": "read"}
+{"task": "sfo_ground", "mode": "llm", "rep": 1, "t": 8.2764, "kind": "real_call", "tool": "open_page", "args": {"url": "https://example.com/sfo-guide"}, "hit": true, "saved_s": 1.2032, "step": 2}
+{"task": "sfo_ground", "mode": "llm", "rep": 1, "t": 8.879, "kind": "no_guess", "tool": null, "args": null, "step": 2}
+{"task": "sfo_ground", "mode": "rules", "rep": 1, "t": 4.987, "kind": "real_call", "tool": "search_web", "args": {"query": "SFO ground transport"}, "hit": false, "saved_s": 0.0, "step": 1}
+{"task": "sfo_ground", "mode": "rules", "rep": 1, "t": 4.9873, "kind": "guess", "tool": "open_page", "args": {"url": "https://example.com/sfo-guide"}, "conf": 0.75, "step": 1}
+{"task": "sfo_ground", "mode": "rules", "rep": 1, "t": 4.9898, "kind": "spec_launch", "tool": "open_page", "args": {"url": "https://example.com/sfo-guide"}, "conf": 0.75, "spec": "read"}
+{"task": "sfo_ground", "mode": "rules", "rep": 1, "t": 8.1428, "kind": "real_call", "tool": "open_page", "args": {"url": "https://example.com/sfo-guide"}, "hit": true, "saved_s": 1.2019, "step": 2}
+{"task": "sfo_ground", "mode": "rules", "rep": 1, "t": 8.1471, "kind": "no_guess", "tool": null, "args": null, "step": 2}
+{"task": "sfo_ground", "mode": "baseline", "rep": 1, "t": 5.6696, "kind": "real_call", "tool": "search_web", "args": {"query": "SFO ground transport"}, "hit": false, "saved_s": 0.0, "step": 1}
+{"task": "sfo_ground", "mode": "baseline", "rep": 1, "t": 9.6222, "kind": "real_call", "tool": "open_page", "args": {"url": "https://example.com/sfo-guide"}, "hit": false, "saved_s": 0.0, "step": 2}
+{"task": "sfo_ground", "mode": "llm", "rep": 2, "t": 4.7828, "kind": "real_call", "tool": "search_web", "args": {"query": "SFO ground transport"}, "hit": false, "saved_s": 0.0, "step": 1}
+{"task": "sfo_ground", "mode": "llm", "rep": 2, "t": 5.4257, "kind": "guess", "tool": "open_page", "args": {"url": "https://example.com/sfo-guide"}, "conf": 1.0, "step": 1}
+{"task": "sfo_ground", "mode": "llm", "rep": 2, "t": 5.426, "kind": "spec_launch", "tool": "open_page", "args": {"url": "https://example.com/sfo-guide"}, "conf": 1.0, "spec": "read"}
+{"task": "sfo_ground", "mode": "llm", "rep": 2, "t": 9.5334, "kind": "real_call", "tool": "open_page", "args": {"url": "https://example.com/sfo-guide"}, "hit": true, "saved_s": 1.2097, "step": 2}
+{"task": "sfo_ground", "mode": "llm", "rep": 2, "t": 10.0032, "kind": "no_guess", "tool": null, "args": null, "step": 2}
+{"task": "sfo_ground", "mode": "rules", "rep": 2, "t": 5.5557, "kind": "real_call", "tool": "search_web", "args": {"query": "SFO ground transport"}, "hit": false, "saved_s": 0.0, "step": 1}
+{"task": "sfo_ground", "mode": "rules", "rep": 2, "t": 5.5565, "kind": "guess", "tool": "open_page", "args": {"url": "https://example.com/sfo-guide"}, "conf": 0.75, "step": 1}
+{"task": "sfo_ground", "mode": "rules", "rep": 2, "t": 5.5629, "kind": "spec_launch", "tool": "open_page", "args": {"url": "https://example.com/sfo-guide"}, "conf": 0.75, "spec": "read"}
+{"task": "sfo_ground", "mode": "rules", "rep": 2, "t": 7.8609, "kind": "real_call", "tool": "open_page", "args": {"url": "https://example.com/sfo-guide"}, "hit": true, "saved_s": 1.2061, "step": 2}
+{"task": "sfo_ground", "mode": "rules", "rep": 2, "t": 7.8649, "kind": "no_guess", "tool": null, "args": null, "step": 2}
+{"task": "sfo_ground", "mode": "baseline", "rep": 2, "t": 5.5595, "kind": "real_call", "tool": "search_web", "args": {"query": "SFO ground transport"}, "hit": false, "saved_s": 0.0, "step": 1}
+{"task": "sfo_ground", "mode": "baseline", "rep": 2, "t": 9.1909, "kind": "real_call", "tool": "open_page", "args": {"url": "https://example.com/sfo-guide"}, "hit": false, "saved_s": 0.0, "step": 2}
+{"task": "trip_prep_sea", "mode": "baseline", "rep": 0, "t": 5.6687, "kind": "real_call", "tool": "get_weather", "args": {"city": "Seattle", "date": "2026-11-12"}, "hit": false, "saved_s": 0.0, "step": 1}
+{"task": "trip_prep_sea", "mode": "baseline", "rep": 0, "t": 10.23, "kind": "real_call", "tool": "get_calendar", "args": {"date": "2026-11-12"}, "hit": false, "saved_s": 0.0, "step": 2}
+{"task": "trip_prep_sea", "mode": "baseline", "rep": 0, "t": 14.8215, "kind": "real_call", "tool": "lookup_airport", "args": {"code": "SEA"}, "hit": false, "saved_s": 0.0, "step": 3}
+{"task": "trip_prep_sea", "mode": "llm", "rep": 0, "t": 4.3953, "kind": "real_call", "tool": "get_weather", "args": {"date": "2026-11-12", "city": "Seattle"}, "hit": false, "saved_s": 0.0, "step": 1}
+{"task": "trip_prep_sea", "mode": "llm", "rep": 0, "t": 5.1949, "kind": "guess", "tool": "get_calendar", "args": {"date": "2026-11-12"}, "conf": 1.0, "step": 1}
+{"task": "trip_prep_sea", "mode": "llm", "rep": 0, "t": 5.1957, "kind": "spec_launch", "tool": "get_calendar", "args": {"date": "2026-11-12"}, "conf": 1.0, "spec": "read"}
+{"task": "trip_prep_sea", "mode": "llm", "rep": 0, "t": 7.5102, "kind": "real_call", "tool": "get_calendar", "args": {"date": "2026-11-12"}, "hit": true, "saved_s": 1.0025, "step": 2}
+{"task": "trip_prep_sea", "mode": "llm", "rep": 0, "t": 8.1981, "kind": "guess", "tool": "lookup_airport", "args": {"code": "SEA"}, "conf": 1.0, "step": 2}
+{"task": "trip_prep_sea", "mode": "llm", "rep": 0, "t": 8.1982, "kind": "spec_launch", "tool": "lookup_airport", "args": {"code": "SEA"}, "conf": 1.0, "spec": "read"}
+{"task": "trip_prep_sea", "mode": "llm", "rep": 0, "t": 9.3521, "kind": "real_call", "tool": "lookup_airport", "args": {"code": "SEA"}, "hit": true, "saved_s": 0.7176, "step": 3}
+{"task": "trip_prep_sea", "mode": "llm", "rep": 0, "t": 10.2437, "kind": "no_guess", "tool": null, "args": null, "step": 3}
+{"task": "trip_prep_sea", "mode": "rules", "rep": 0, "t": 5.598, "kind": "real_call", "tool": "get_weather", "args": {"city": "Seattle", "date": "2026-11-12"}, "hit": false, "saved_s": 0.0, "step": 1}
+{"task": "trip_prep_sea", "mode": "rules", "rep": 0, "t": 5.5984, "kind": "no_guess", "tool": null, "args": null, "step": 1}
+{"task": "trip_prep_sea", "mode": "rules", "rep": 0, "t": 11.7086, "kind": "real_call", "tool": "get_calendar", "args": {"date": "2026-11-12"}, "hit": false, "saved_s": 0.0, "step": 2}
+{"task": "trip_prep_sea", "mode": "rules", "rep": 0, "t": 11.711, "kind": "no_guess", "tool": null, "args": null, "step": 2}
+{"task": "trip_prep_sea", "mode": "rules", "rep": 0, "t": 15.4247, "kind": "real_call", "tool": "lookup_airport", "args": {"code": "SEA"}, "hit": false, "saved_s": 0.0, "step": 3}
+{"task": "trip_prep_sea", "mode": "rules", "rep": 0, "t": 15.4305, "kind": "no_guess", "tool": null, "args": null, "step": 3}
+{"task": "trip_prep_sea", "mode": "llm", "rep": 1, "t": 4.0652, "kind": "real_call", "tool": "get_weather", "args": {"city": "Seattle", "date": "2026-11-12"}, "hit": false, "saved_s": 0.0, "step": 1}
+{"task": "trip_prep_sea", "mode": "llm", "rep": 1, "t": 4.6288, "kind": "guess", "tool": "get_calendar", "args": {"date": "2026-11-12"}, "conf": 1.0, "step": 1}
+{"task": "trip_prep_sea", "mode": "llm", "rep": 1, "t": 4.63, "kind": "spec_launch", "tool": "get_calendar", "args": {"date": "2026-11-12"}, "conf": 1.0, "spec": "read"}
+{"task": "trip_prep_sea", "mode": "llm", "rep": 1, "t": 7.513, "kind": "real_call", "tool": "get_calendar", "args": {"date": "2026-11-12"}, "hit": true, "saved_s": 1.006, "step": 2}
+{"task": "trip_prep_sea", "mode": "llm", "rep": 1, "t": 8.0645, "kind": "guess", "tool": "lookup_airport", "args": {"code": "SEA"}, "conf": 1.0, "step": 2}
+{"task": "trip_prep_sea", "mode": "llm", "rep": 1, "t": 8.0646, "kind": "spec_launch", "tool": "lookup_airport", "args": {"code": "SEA"}, "conf": 1.0, "spec": "read"}
+{"task": "trip_prep_sea", "mode": "llm", "rep": 1, "t": 10.2636, "kind": "real_call", "tool": "lookup_airport", "args": {"code": "SEA"}, "hit": true, "saved_s": 0.7003, "step": 3}
+{"task": "trip_prep_sea", "mode": "llm", "rep": 1, "t": 11.09, "kind": "no_guess", "tool": null, "args": null, "step": 3}
+{"task": "trip_prep_sea", "mode": "rules", "rep": 1, "t": 5.2249, "kind": "real_call", "tool": "get_weather", "args": {"date": "2026-11-12", "city": "Seattle"}, "hit": false, "saved_s": 0.0, "step": 1}
+{"task": "trip_prep_sea", "mode": "rules", "rep": 1, "t": 5.2253, "kind": "no_guess", "tool": null, "args": null, "step": 1}
+{"task": "trip_prep_sea", "mode": "rules", "rep": 1, "t": 9.2119, "kind": "real_call", "tool": "get_calendar", "args": {"date": "2026-11-12"}, "hit": false, "saved_s": 0.0, "step": 2}
+{"task": "trip_prep_sea", "mode": "rules", "rep": 1, "t": 9.2144, "kind": "no_guess", "tool": null, "args": null, "step": 2}
+{"task": "trip_prep_sea", "mode": "rules", "rep": 1, "t": 11.9734, "kind": "real_call", "tool": "lookup_airport", "args": {"code": "SEA"}, "hit": false, "saved_s": 0.0, "step": 3}
+{"task": "trip_prep_sea", "mode": "rules", "rep": 1, "t": 11.9764, "kind": "no_guess", "tool": null, "args": null, "step": 3}
+{"task": "trip_prep_sea", "mode": "baseline", "rep": 1, "t": 3.9042, "kind": "real_call", "tool": "get_weather", "args": {"city": "Seattle", "date": "2026-11-12"}, "hit": false, "saved_s": 0.0, "step": 1}
+{"task": "trip_prep_sea", "mode": "baseline", "rep": 1, "t": 7.7901, "kind": "real_call", "tool": "get_calendar", "args": {"date": "2026-11-12"}, "hit": false, "saved_s": 0.0, "step": 2}
+{"task": "trip_prep_sea", "mode": "baseline", "rep": 1, "t": 11.4445, "kind": "real_call", "tool": "lookup_airport", "args": {"code": "SEA"}, "hit": false, "saved_s": 0.0, "step": 3}
+{"task": "trip_prep_sea", "mode": "baseline", "rep": 2, "t": 5.152, "kind": "real_call", "tool": "get_weather", "args": {"date": "2026-11-12", "city": "Seattle"}, "hit": false, "saved_s": 0.0, "step": 1}
+{"task": "trip_prep_sea", "mode": "baseline", "rep": 2, "t": 9.4389, "kind": "real_call", "tool": "get_calendar", "args": {"date": "2026-11-12"}, "hit": false, "saved_s": 0.0, "step": 2}
+{"task": "trip_prep_sea", "mode": "baseline", "rep": 2, "t": 13.1341, "kind": "real_call", "tool": "lookup_airport", "args": {"code": "SEA"}, "hit": false, "saved_s": 0.0, "step": 3}
+{"task": "trip_prep_sea", "mode": "rules", "rep": 2, "t": 4.5957, "kind": "real_call", "tool": "get_weather", "args": {"date": "2026-11-12", "city": "Seattle"}, "hit": false, "saved_s": 0.0, "step": 1}
+{"task": "trip_prep_sea", "mode": "rules", "rep": 2, "t": 4.5967, "kind": "no_guess", "tool": null, "args": null, "step": 1}
+{"task": "trip_prep_sea", "mode": "rules", "rep": 2, "t": 9.005, "kind": "real_call", "tool": "get_calendar", "args": {"date": "2026-11-12"}, "hit": false, "saved_s": 0.0, "step": 2}
+{"task": "trip_prep_sea", "mode": "rules", "rep": 2, "t": 9.0104, "kind": "no_guess", "tool": null, "args": null, "step": 2}
+{"task": "trip_prep_sea", "mode": "rules", "rep": 2, "t": 13.1382, "kind": "real_call", "tool": "lookup_airport", "args": {"code": "SEA"}, "hit": false, "saved_s": 0.0, "step": 3}
+{"task": "trip_prep_sea", "mode": "rules", "rep": 2, "t": 13.1431, "kind": "no_guess", "tool": null, "args": null, "step": 3}
+{"task": "trip_prep_sea", "mode": "llm", "rep": 2, "t": 5.4377, "kind": "real_call", "tool": "get_weather", "args": {"city": "Seattle", "date": "2026-11-12"}, "hit": false, "saved_s": 0.0, "step": 1}
+{"task": "trip_prep_sea", "mode": "llm", "rep": 2, "t": 6.1502, "kind": "guess", "tool": "get_calendar", "args": {"date": "2026-11-12"}, "conf": 1.0, "step": 1}
+{"task": "trip_prep_sea", "mode": "llm", "rep": 2, "t": 6.1505, "kind": "spec_launch", "tool": "get_calendar", "args": {"date": "2026-11-12"}, "conf": 1.0, "spec": "read"}
+{"task": "trip_prep_sea", "mode": "llm", "rep": 2, "t": 10.8256, "kind": "real_call", "tool": "get_calendar", "args": {"date": "2026-11-12"}, "hit": true, "saved_s": 1.0008, "step": 2}
+{"task": "trip_prep_sea", "mode": "llm", "rep": 2, "t": 11.2861, "kind": "guess", "tool": "lookup_airport", "args": {"code": "SEA"}, "conf": 1.0, "step": 2}
+{"task": "trip_prep_sea", "mode": "llm", "rep": 2, "t": 11.2863, "kind": "spec_launch", "tool": "lookup_airport", "args": {"code": "SEA"}, "conf": 1.0, "spec": "read"}
+{"task": "trip_prep_sea", "mode": "llm", "rep": 2, "t": 12.9216, "kind": "real_call", "tool": "lookup_airport", "args": {"code": "SEA"}, "hit": true, "saved_s": 0.7175, "step": 3}
+{"task": "trip_prep_sea", "mode": "llm", "rep": 2, "t": 13.4851, "kind": "no_guess", "tool": null, "args": null, "step": 3}
