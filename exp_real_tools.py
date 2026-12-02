@@ -109,7 +109,7 @@ TASKS = [
 ]
 
 
-def run_one(task, mode, agent_kind, think_s, seed, agent_model=None):
+def run_one(task, mode, agent_kind, think_s, seed, agent_model=None, parallel=False):
     real_tools.CALL_LOG.clear()
     spec = None
     if mode == "oracle":
@@ -118,7 +118,7 @@ def run_one(task, mode, agent_kind, think_s, seed, agent_model=None):
         from speculator import LLMSpeculator
         spec = LLMSpeculator(REAL_TOOLS)
     rt = Runtime(REAL_TOOLS, speculator=spec)
-    agent = PlanBrain(task.plan, think_s) if agent_kind == "scripted" else GeminiBrain(REAL_TOOLS, model=agent_model)
+    agent = PlanBrain(task.plan, think_s) if agent_kind == "scripted" else GeminiBrain(REAL_TOOLS, model=agent_model, parallel=parallel)
     answer, secs, history = run_agent(task.prompt, agent, rt, verbose=False)
     rt.pool.shutdown(wait=True)
     rt.close()
@@ -127,7 +127,8 @@ def run_one(task, mode, agent_kind, think_s, seed, agent_model=None):
     ok = bool(answer) and all(t.lower() in answer.lower() for t in task.tokens) and not any(
         "error" in h["result"] for h in history)
     lat = [x[1] for x in real_tools.CALL_LOG]
-    return {"task": task.id, "mode": mode, "agent": agent_kind, "agent_model": agent_model or "scripted", "seed": seed,
+    return {"task": task.id, "mode": mode, "agent": agent_kind, "agent_model": agent_model or "scripted", "parallel": parallel, "seed": seed,
+            "agent_turns": len(getattr(agent, "raw_log", [])),
             "seconds": round(secs - backoff, 3), "correct": ok, "calls": len(history),
             "launched": s["speculative_calls"], "hits": s["hits"], "wasted": s["wasted"],
             "wasted_tool_s": s["wasted_tool_s"], "est_saved_s": s["est_seconds_saved"], "too_late": s["too_late"],
@@ -144,6 +145,9 @@ def main():
                     help="Gemini model for the agent (default: the guesser's Flash-Lite, to stay off the Pro daily cap; "
                          "pass gemini-pro-latest for a Pro agent)")
     ap.add_argument("--tasks", default=None, help="comma-separated task ids")
+    ap.add_argument("--parallel", action="store_true",
+                    help="Gemini agent: run every call of a parallel function-call turn and answer them in one turn")
+    ap.add_argument("--modes", default=None, help="comma-separated modes (default: all for the agent kind)")
     a = ap.parse_args()
     agent_model = None
     if a.agent == "gemini":   # explicit model: .env sets GEMINI_MODEL to Pro, so an env default would not apply
@@ -151,19 +155,21 @@ def main():
         agent_model = a.agent_model or spec_model()
         print(f"agent model: {agent_model}  guesser model: {spec_model()}")
     modes = ["baseline", "oracle", "llm"] if a.agent == "scripted" else ["baseline", "llm"]
+    if a.modes:
+        modes = a.modes.split(",")
     tasks = [t for t in TASKS if not a.tasks or t.id in a.tasks.split(",")]
     rows, events_out = [], []
     for rep in range(a.reps):
         order = [(t, m) for t in tasks for m in modes]
         random.Random(rep).shuffle(order)       # shuffle so network drift does not favour one mode
         for t, m in order:
-            row, ev = run_one(t, m, a.agent, a.think, rep, agent_model)
+            row, ev = run_one(t, m, a.agent, a.think, rep, agent_model, a.parallel)
             row["rep"] = rep
             rows.append(row)
             events_out.append({"task": t.id, "mode": m, "rep": rep, "events": ev})
             print(f"rep {rep} {t.id:<10} {m:<9} {row['seconds']:>6.2f}s correct={row['correct']} hits={row['hits']}/"
                   f"{row['launched']} tool~{row['mean_tool_s']}s", flush=True)
-    base = os.path.join("workspace", "results", time.strftime(f"real_tools_{a.agent}_%Y%m%d_%H%M%S"))
+    base = os.path.join("workspace", "results", time.strftime(f"real_tools_{a.agent}{'_parallel' if a.parallel else ''}_%Y%m%d_%H%M%S"))
     os.makedirs(os.path.dirname(base), exist_ok=True)
     with open(base + ".csv", "w", newline="") as f:
         w = csv.DictWriter(f, fieldnames=list(rows[0]))

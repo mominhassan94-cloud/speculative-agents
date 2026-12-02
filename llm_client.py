@@ -119,8 +119,16 @@ class LLMClient:
         return self.types.Content(role="user", parts=[
             self.types.Part.from_function_response(name=name, response={"result": result})])
 
-    def step(self, contents, config):
+    def tool_results_turn(self, results):
+        """Several function responses in one user turn (answers a parallel function-call turn)."""
+        return self.types.Content(role="user", parts=[
+            self.types.Part.from_function_response(name=n, response={"result": r}) for n, r in results])
+
+    def step(self, contents, config, parallel=False):
         """One agent turn. Returns (model_content, action, raw).
+
+        parallel=True keeps every function call the model requested in this turn: action is then
+        {"calls": [{"tool", "args"}, ...]} and the caller must answer all of them in one turn.
 
         model_content must be appended to the history unchanged: Gemini 3 models attach thought
         signatures to function-call parts and expect them back on the next turn.
@@ -131,6 +139,11 @@ class LLMClient:
         parts = (content.parts or []) if content else []
         raw = {"finish_reason": str(r.candidates[0].finish_reason) if r.candidates else None,
                "parts": [_part_json(p) for p in parts]}
+        if parallel:
+            calls = [{"tool": p.function_call.name, "args": dict(p.function_call.args or {})}
+                     for p in parts if p.function_call]
+            if calls:
+                return content, {"calls": calls}, raw
         for i, p in enumerate(parts):
             if p.function_call:
                 # Gemini may request several calls at once (parallel function calling). Our loop runs one

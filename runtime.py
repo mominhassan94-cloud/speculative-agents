@@ -205,6 +205,45 @@ class Runtime:
         self._event("real_call", tool, args, hit=False, saved_s=0.0, step=self.step)
         return res
 
+    def call_many(self, calls):
+        """A parallel function-call turn: run all calls as one step and return their results in order.
+
+        Read-only batches run concurrently; a guess that matches any call in the batch is a hit, guesses
+        that match none are discarded. A batch with a side-effect call runs one call at a time, in order."""
+        if not all(self.tools[c["tool"]].read_only for c in calls):
+            return [self.call(c["tool"], c["args"]) for c in calls]
+        keys = [_key(c["tool"], c["args"]) for c in calls]
+        with self.lock:
+            self.step += 1
+            entries = {k: self.pending.pop(k, None) for k in dict.fromkeys(keys)}
+            for k in entries:
+                self.launch_writes.pop(k, None)
+            stale = list(self.pending.items()) if self.cache == "step" else []
+            for k, _ in stale:
+                del self.pending[k]
+                self.launch_writes.pop(k, None)
+            self.discarded.extend(stale)
+        for k, _ in stale:
+            self.misses += 1
+            self._note(f"guessed {k.replace('|', ' ')}: WRONG (real batch of {len(calls)}), discarded")
+        w = time.perf_counter()
+        futs = {k: (e[0] if e else self.pool.submit(self._timed, self.tools[c["tool"]], c["args"]), bool(e))
+                for (k, e), c in zip(entries.items(), [calls[keys.index(k)] for k in entries])}
+        out = {}
+        for k, (fut, hit) in futs.items():
+            res, tool_time = fut.result()
+            out[k] = res
+            c = calls[keys.index(k)]
+            if hit:
+                saved = max(0.0, tool_time - (time.perf_counter() - w))
+                self.hits += 1
+                self.saved_s += saved
+                self._note(f"guessed {c['tool']}({_short(c['args'])}): correct, saved {saved:.1f} s")
+                self._event("real_call", c["tool"], c["args"], hit=True, saved_s=round(saved, 4), step=self.step)
+            else:
+                self._event("real_call", c["tool"], c["args"], hit=False, saved_s=0.0, step=self.step)
+        return [out[k] for k in keys]
+
     def _written_since(self, snapshot, scope):
         """Did a write that may affect a read of this scope happen after the snapshot was taken?"""
         if scope is None:
