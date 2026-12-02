@@ -131,6 +131,31 @@ so the limit here is how little tool time there is to hide, not guess accuracy. 
 is a large share of the agent's step time (the mock-tool sweeps, experiment E's 1.5 s scripted think time). Limits:
 n = 6 pairs, 2 tasks; not powered to detect a ~2% effect.
 
+## Extra experiment G: answer the agent's parallel calls in one turn (where the time actually goes)
+
+Finding: on turn 1 of both F tasks, Pro asks for **two** calls at once (parallel function calling, e.g. geocode Denver
+and geocode Seattle). Until now `llm_client.step` kept only the first call, so the agent spent another full LLM turn
+(about 3.5 s) asking for the second one: 5 turns per run instead of 3. New opt-in `--parallel` (agent, `llm_client`,
+`Runtime.call_many`): every call of the turn runs concurrently and all results go back in one turn. A guess that matches
+any call in the batch is a hit. Default behaviour is unchanged, so earlier results are reproducible.
+
+`python exp_real_tools.py --reps 3 --agent gemini --agent-model gemini-pro-latest --parallel --tasks weather_2,wiki_two`.
+Results: `workspace/results/real_tools_gemini_parallel_20261201_231323.csv`. Same tasks, models and reps as F.
+
+| | baseline | LLM guesser | paired LLM vs baseline |
+|---|---|---|---|
+| F: one call per turn (5 agent turns) | 16.93 s | 17.22 s | 0.98x |
+| G: parallel calls (3 agent turns) | 11.15 s | 11.04 s | 1.01x (saved 0.11 s, 95% CI -0.73 to 0.95; 3 of 6 faster) |
+
+All 12 G runs answered correctly, all in 3 agent turns. **Baseline F to baseline G: 1.52x** (5.77 s saved per run,
+95% CI 4.91 to 6.68, unpaired bootstrap; weather_2 1.45x, wiki_two 1.60x); all 6 G baseline runs are faster than all
+6 F baseline runs. The guesser hit 6/6 in G.
+
+Reading: with a real Pro agent, the time is in LLM turns (about 3.5 s each), not tools (about 0.4 s). Removing a turn
+saves about 9x more than hiding a tool call. So the lever is **fewer agent turns**, not faster tool calls. Speculating
+the next tool call cannot remove a turn while the agent still has to ask for every call itself. Caveat: F and G ran
+about 10 minutes apart, not interleaved.
+
 ## Headline results beyond the hypotheses
 
 - **Held-out, live Gemini Flash-Lite guesser with a scripted agent (setup 2, 8 of 12 tasks x 10 reps, 435 runs, all correct):** oracle 1.31x, Gemini

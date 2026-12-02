@@ -36,8 +36,10 @@ class GeminiBrain:
     """Real Gemini model via function calling (needs GEMINI_API_KEY; model from GEMINI_MODEL)."""
     name = "gemini"
 
-    def __init__(self, tools, model=None):
+    def __init__(self, tools, model=None, parallel=False):
         from llm_client import LLMClient
+        self.parallel = parallel   # run every call of a parallel function-call turn, answer them in one turn
+        self.last_batch = 1        # how many calls the previous turn made (results to send back)
         self.llm = LLMClient(model)
         self.model = self.llm.model
         self.config = self.llm.tool_config(tools)
@@ -49,11 +51,16 @@ class GeminiBrain:
         # signatures) are sent back unchanged, instead of being re-serialized from `history`.
         if not history:
             self.contents = [self.llm.user_turn(task)]
+        elif self.parallel:
+            self.contents.append(self.llm.tool_results_turn(
+                [(h["tool"], h["result"]) for h in history[-self.last_batch:]]))
         else:
             h = history[-1]
             self.contents.append(self.llm.tool_result_turn(h["tool"], h["result"]))
         t = time.perf_counter()
-        content, action, raw = self.llm.step(self.contents, self.config)
+        content, action, raw = self.llm.step(self.contents, self.config, parallel=self.parallel)
+        if "calls" in action:
+            self.last_batch = len(action["calls"])
         raw["llm_s"] = round(time.perf_counter() - t, 2)
         self.raw_log.append(raw)
         if content is not None:
@@ -68,9 +75,11 @@ def run_agent(task, brain, runtime, max_steps=12, verbose=True):
         action = brain.next_action(task, history)   # speculation runs during this wait
         if "final" in action:
             break
-        result = runtime.call(action["tool"], action["args"])
-        history.append({"tool": action["tool"], "args": action["args"], "result": result})
-        if verbose:
-            print(f"  [{time.perf_counter() - t0:5.1f}s] {action['tool']}({json.dumps(action['args'])})")
+        calls = action["calls"] if "calls" in action else [action]
+        results = runtime.call_many(calls) if len(calls) > 1 else [runtime.call(action["tool"], action["args"])]
+        for c, result in zip(calls, results):
+            history.append({"tool": c["tool"], "args": c["args"], "result": result})
+            if verbose:
+                print(f"  [{time.perf_counter() - t0:5.1f}s] {c['tool']}({json.dumps(c['args'])})")
         runtime.observe(task, history)              # start guessing the NEXT call immediately
     return action.get("final"), time.perf_counter() - t0, history
