@@ -69,3 +69,4 @@ Supported: H1, H2, H3, H6 (LLM guesser only), H7, H8, H9, H10. Refuted: H4 (mine
 
 - Dec 1 22:5x Momin+Claude: added this file, experiments A-E, VERDICTS.md (up to `166d079`).
 - Dec 1 23:1x Khizar+Claude: experiment F, Pro agent on real tools (weather_2, wiki_two, 3 reps, 12 runs): all correct, 0.98x (no measurable gain; tools are about 2% of a Pro run), section added to `VERDICTS.md`.
+- Dec 1 23:5x Momin+Claude: added the slide deck in `presentation/` (19 slides, speaker notes; slide 16-18 updated for experiments F and G). Rebuild: `.venv/bin/python presentation/make_charts.py`, then `node presentation/build_deck.js` (needs pptxgenjs).
