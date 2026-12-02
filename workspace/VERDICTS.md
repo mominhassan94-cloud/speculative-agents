@@ -85,6 +85,29 @@ cheaper per token and we did not compute dollars). It also cuts wasted tool-seco
 vs 1.86 s per run on held-out). The only run with a real Pro agent is small (n=18) and its 7% saving has no
 confidence interval.
 
+## Extra experiment E: real tools (Open-Meteo and Wikipedia, no mock latency)
+
+`real_tools.py` (4 read-only tools, real HTTP GETs) and `exp_real_tools.py`. Results:
+`workspace/results/real_tools_scripted_20261201_224629.csv` (+ `.events.jsonl`). 6 tasks x 3 modes x 5 reps = 90 runs,
+run order shuffled within each rep. The agent is **scripted** (fixed plan, 1.5 s simulated think time per step); the
+tools are real and the LLM guesser is the real Gemini Flash-Lite model. Counts recounted from the raw CSV.
+
+| mode | runs | mean speedup vs baseline | mean saved per run (95% CI, bootstrap) | faster than baseline | hits / launched | guesses too late |
+|---|---|---|---|---|---|---|
+| oracle (always right) | 30 | 1.098x | 0.86 s (0.68 to 1.06) | 29 of 30 | 90 / 90 | 0 |
+| LLM guesser | 30 | 1.082x | 0.72 s (0.54 to 0.91) | 28 of 30 | 75 / 75 | 15 |
+
+All 90 runs answered correctly. Real tool calls averaged 0.33 s (vs 1-3 s for the mock tools). Per-hit saving is about
+that tool latency, as the latency model predicts: baseline 5-13 s per task, saved 0.1-1.8 s. Per task (oracle / LLM
+seconds saved): weather_3 1.77 / 1.44, weather_2 1.07 / 1.05, wiki_top3 0.77 / 0.66, wiki_two 0.74 / 0.76,
+city_both 0.73 / 0.36, wiki_top 0.09 / 0.07 (one dependent call, so little to hide).
+
+Reading: with real, fast tools speculation still gives a small, consistent gain (about 8% with the LLM guesser), and
+it stays correct. The LLM guesser captures about 84% of the oracle's saving here; its 15 misses were guesses that
+arrived after the agent had already moved on (it takes about 1 s, against 1.5 s of think time). Limits: scripted agent
+with a fixed think time (a real LLM agent thinks longer and more variably), 6 tasks, 5 reps, and public APIs that
+cache repeated requests, so the baseline latencies may be lower than a cold call.
+
 ## Headline results beyond the hypotheses
 
 - **Held-out, live Gemini Flash-Lite guesser with a scripted agent (setup 2, 8 of 12 tasks x 10 reps, 435 runs, all correct):** oracle 1.31x, Gemini
